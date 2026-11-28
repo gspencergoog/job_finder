@@ -20,6 +20,15 @@ void main() {
         for (final role in catalog.roles) {
           expect(slugPattern.hasMatch(role.id), isTrue, reason: role.id);
           expect(role.portals, isNotEmpty, reason: role.id);
+          expect(role.salaryRange, isNotEmpty, reason: role.id);
+          expect(role.workSetting, isNotEmpty, reason: role.id);
+          expect(role.typicalSchedule, isNotEmpty, reason: role.id);
+          expect(role.hiringWindow, isNotEmpty, reason: role.id);
+          expect(
+            role.keySkills.length,
+            greaterThanOrEqualTo(3),
+            reason: role.id,
+          );
           expect(
             role.statements.length,
             greaterThanOrEqualTo(3),
@@ -29,6 +38,8 @@ void main() {
             final uri = Uri.tryParse(portal.url);
             expect(uri, isNotNull, reason: portal.url);
             expect(uri!.scheme == 'https' || uri.scheme == 'http', isTrue);
+            expect(portal.url.contains('('), isFalse, reason: portal.url);
+            expect(portal.url.contains(')'), isFalse, reason: portal.url);
           }
           for (final axis in PreferenceAxis.values) {
             final pos = role.axisPositions[axis];
@@ -51,7 +62,14 @@ void main() {
       expect(catalog.geographicHubs.length, 10);
       expect(catalog.geographicHubs.where((h) => h.isWestCoast).length, 4);
       expect(catalog.geographicHubs.where((h) => !h.isWestCoast).length, 6);
-      expect(catalog.searchResources.length, greaterThanOrEqualTo(8));
+      expect(catalog.searchResources.length, greaterThanOrEqualTo(10));
+      for (final resource in catalog.searchResources) {
+        final uri = Uri.tryParse(resource.url);
+        expect(uri, isNotNull, reason: resource.url);
+        expect(uri!.scheme == 'https' || uri.scheme == 'http', isTrue);
+        expect(resource.url.contains('('), isFalse, reason: resource.url);
+        expect(resource.url.contains(')'), isFalse, reason: resource.url);
+      }
       expect(catalog.hiringMilestones.length, greaterThanOrEqualTo(6));
     });
 

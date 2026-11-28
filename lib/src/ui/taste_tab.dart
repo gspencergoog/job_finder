@@ -390,6 +390,10 @@ class _RoleHeader extends StatelessWidget {
             ),
           ],
         ),
+        if (_hasRoleFacts(role)) ...<Widget>[
+          const SizedBox(height: 10),
+          _RoleFactsCard(role: role),
+        ],
         if (role.portals.isNotEmpty) ...<Widget>[
           const SizedBox(height: 10),
           Wrap(
@@ -408,6 +412,139 @@ class _RoleHeader extends StatelessWidget {
             ],
           ),
         ],
+      ],
+    );
+  }
+}
+
+bool _hasRoleFacts(RoleEntry role) =>
+    role.salaryRange.isNotEmpty ||
+    role.workSetting.isNotEmpty ||
+    role.typicalSchedule.isNotEmpty ||
+    role.hiringWindow.isNotEmpty ||
+    role.keySkills.isNotEmpty;
+
+class _RoleFactsCard extends StatelessWidget {
+  const _RoleFactsCard({required this.role});
+
+  final RoleEntry role;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: scheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Wrap(
+            spacing: 14,
+            runSpacing: 8,
+            children: <Widget>[
+              if (role.salaryRange.isNotEmpty)
+                _RoleFactItem(
+                  icon: Icons.payments_outlined,
+                  label: 'Est. Base Pay',
+                  value: role.salaryRange,
+                  emphasize: true,
+                ),
+              if (role.workSetting.isNotEmpty)
+                _RoleFactItem(
+                  icon: Icons.workspaces_outlined,
+                  label: 'Setting',
+                  value: role.workSetting,
+                ),
+              if (role.typicalSchedule.isNotEmpty)
+                _RoleFactItem(
+                  icon: Icons.schedule_outlined,
+                  label: 'Schedule',
+                  value: role.typicalSchedule,
+                ),
+              if (role.hiringWindow.isNotEmpty)
+                _RoleFactItem(
+                  icon: Icons.event_available_outlined,
+                  label: 'Hiring Window',
+                  value: role.hiringWindow,
+                ),
+            ],
+          ),
+          if (role.keySkills.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: <Widget>[
+                for (final skill in role.keySkills)
+                  _InfoPill(
+                    label: skill,
+                    background: scheme.surfaceContainerHighest,
+                    foreground: scheme.onSurfaceVariant,
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _RoleFactItem extends StatelessWidget {
+  const _RoleFactItem({
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.emphasize = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final bool emphasize;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Icon(
+            icon,
+            size: 16,
+            color: emphasize ? scheme.primary : scheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                label,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+              Text(
+                value,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: emphasize ? scheme.primary : scheme.onSurface,
+                  fontWeight: emphasize ? FontWeight.w600 : FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -1027,7 +1164,11 @@ class _TrackGroupCard extends StatelessWidget {
             for (final role in roles)
               ListTile(
                 title: Text(role.title),
-                subtitle: Text('${role.company} · ${role.location}'),
+                subtitle: Text(
+                  role.salaryRange.isEmpty
+                      ? '${role.company} · ${role.location}'
+                      : '${role.company} · ${role.location} · ${role.salaryRange}',
+                ),
                 trailing: _VerdictBadge(verdict: verdictFor(role.id)),
                 onTap: () => onSelectRole(role.id),
               ),

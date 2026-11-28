@@ -101,10 +101,20 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Beaverton, OR',
     isWestCoast: true,
     isDefenseOrClearance: false,
+    salaryRange: r'$76k–$92k/yr (est.)',
+    workSetting: 'On-site hardware lab',
+    typicalSchedule: 'Standard ~40 hrs/wk',
+    hiringWindow: 'Fall–Winter & Spring',
+    keySkills: <String>[
+      'Python',
+      'PyVISA',
+      'Oscilloscopes',
+      'Circuit Debugging',
+    ],
     portals: <RolePortal>[
       RolePortal(
         label: 'Tektronix Careers',
-        url: 'https://www.tek.com/en/about/careers',
+        url: 'https://careers.ralliant.com/tektronix/',
       ),
     ],
     axisPositions: <PreferenceAxis, double>{
@@ -158,8 +168,21 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Cupertino or San Diego, CA',
     isWestCoast: true,
     isDefenseOrClearance: false,
+    salaryRange: r'$115k–$145k/yr (est.)',
+    workSetting: 'On-site prototype lab',
+    typicalSchedule: '45–50+ hrs near product launches',
+    hiringWindow: 'Fall–Winter New-Grad',
+    keySkills: <String>[
+      'Python',
+      'Sensor Testing',
+      'Data Analysis',
+      'Optics / EE',
+    ],
     portals: <RolePortal>[
-      RolePortal(label: 'Apple Careers', url: 'https://jobs.apple.com'),
+      RolePortal(
+        label: 'Apple Careers',
+        url: 'https://www.apple.com/careers/us/',
+      ),
     ],
     axisPositions: <PreferenceAxis, double>{
       PreferenceAxis.hardwareVsCode: 0.30,
@@ -208,11 +231,18 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'San Diego, CA',
     isWestCoast: true,
     isDefenseOrClearance: true,
+    salaryRange: r'$80k–$98k/yr (est.)',
+    workSetting: 'On-site optical lab & office',
+    typicalSchedule: 'Standard ~40 hrs/wk',
+    hiringWindow: 'Spring Just-in-Time & Year-Round',
+    keySkills: <String>[
+      'Optics / Zemax',
+      'Python / MATLAB',
+      'Alignment',
+      'Technical Writing',
+    ],
     portals: <RolePortal>[
-      RolePortal(
-        label: 'Quartus Careers',
-        url: 'https://www.quartus.com/careers/',
-      ),
+      RolePortal(label: 'Quartus Careers', url: 'https://quartus.com/careers/'),
     ],
     axisPositions: <PreferenceAxis, double>{
       PreferenceAxis.hardwareVsCode: 0.25,
@@ -259,6 +289,16 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Camas, WA (Portland metro)',
     isWestCoast: true,
     isDefenseOrClearance: false,
+    salaryRange: r'$76k–$94k/yr (est.)',
+    workSetting: 'On-site laser & manufacturing lab',
+    typicalSchedule: 'Standard ~40 hrs/wk',
+    hiringWindow: 'Spring Just-in-Time & Year-Round',
+    keySkills: <String>[
+      'Laser Diagnostics',
+      'Python / LabVIEW',
+      'Thermal / Power Test',
+      'Optics',
+    ],
     portals: <RolePortal>[
       RolePortal(
         label: 'nLIGHT Careers',
@@ -312,14 +352,24 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Santa Clara or Fremont, CA; Hillsboro, OR',
     isWestCoast: true,
     isDefenseOrClearance: false,
+    salaryRange: r'$82k–$102k/yr (est.)',
+    workSetting: 'On-site cleanroom & customer fabs',
+    typicalSchedule: 'Compressed shifts or on-call rotations',
+    hiringWindow: 'Fall–Winter New-Grad',
+    keySkills: <String>[
+      'Vacuum / RF / EE',
+      'Root-Cause Debug',
+      'Schematics',
+      'Customer Comms',
+    ],
     portals: <RolePortal>[
       RolePortal(
         label: 'Applied Materials Careers',
-        url: 'https://careers.appliedmaterials.com/',
+        url: 'https://careers.appliedmaterials.com/careers',
       ),
       RolePortal(
         label: 'Lam Research Careers',
-        url: 'https://careers.lamresearch.com/',
+        url: 'https://careers.lamresearch.com/careers',
       ),
     ],
     axisPositions: <PreferenceAxis, double>{
@@ -367,8 +417,21 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Hillsboro, OR; Folsom or San Diego, CA',
     isWestCoast: true,
     isDefenseOrClearance: false,
+    salaryRange: r'$86k–$108k/yr (est.)',
+    workSetting: 'Hybrid office & cleanroom',
+    typicalSchedule: '40 hrs or compressed 12-hr fab shifts',
+    hiringWindow: 'Fall–Winter New-Grad',
+    keySkills: <String>[
+      'Python / JMP',
+      'Statistics / SPC',
+      'Metrology',
+      'Experiment Design',
+    ],
     portals: <RolePortal>[
-      RolePortal(label: 'Intel Jobs', url: 'https://jobs.intel.com/'),
+      RolePortal(
+        label: 'Intel Jobs',
+        url: 'https://intel.wd1.myworkdayjobs.com/External',
+      ),
       RolePortal(label: 'ASML Careers', url: 'https://www.asml.com/en/careers'),
     ],
     axisPositions: <PreferenceAxis, double>{
@@ -418,10 +481,20 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Santa Rosa, CA',
     isWestCoast: true,
     isDefenseOrClearance: false,
+    salaryRange: r'$82k–$100k/yr (est.)',
+    workSetting: 'Hybrid (demo lab + office)',
+    typicalSchedule: 'Standard ~40 hrs/wk',
+    hiringWindow: 'Fall–Winter New-Grad',
+    keySkills: <String>[
+      'PyVISA',
+      'RF & Scopes',
+      'Demo Test Rigs',
+      'Customer Training',
+    ],
     portals: <RolePortal>[
       RolePortal(
-        label: 'Keysight New Grads',
-        url: 'https://www.keysight.com/us/en/about/careers/students-graduates.html',
+        label: 'Keysight Jobs',
+        url: 'https://jobs.keysight.com/external',
       ),
     ],
     axisPositions: <PreferenceAxis, double>{
@@ -469,10 +542,24 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Natick, MA or California offices',
     isWestCoast: true,
     isDefenseOrClearance: false,
+    salaryRange: r'$92k–$112k/yr (est.)',
+    workSetting: 'Hybrid office',
+    typicalSchedule: 'Standard ~40 hrs/wk',
+    hiringWindow: 'Fall–Winter New-Grad',
+    keySkills: <String>[
+      'MATLAB / Simulink',
+      'Python / C++',
+      'Numerical Modeling',
+      'Customer Support',
+    ],
     portals: <RolePortal>[
       RolePortal(
-        label: 'MathWorks Careers',
-        url: 'https://www.mathworks.com/company/jobs/opportunities.html',
+        label: 'MathWorks EDG',
+        url: 'https://www.mathworks.com/company/jobs/students/edg.html',
+      ),
+      RolePortal(
+        label: 'MathWorks Jobs',
+        url: 'https://www.mathworks.com/company/jobs/opportunities/index.html',
       ),
     ],
     axisPositions: <PreferenceAxis, double>{
@@ -522,6 +609,16 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Kent or Redmond, WA; Hawthorne, CA',
     isWestCoast: true,
     isDefenseOrClearance: true,
+    salaryRange: r'$92k–$118k/yr (est.)',
+    workSetting: 'On-site test stand & hardware bay',
+    typicalSchedule: '45–55+ hrs near test milestones',
+    hiringWindow: 'Fall–Winter New-Grad',
+    keySkills: <String>[
+      'Python Telemetry',
+      'DAQ & Sensors',
+      'Hardware Qualification',
+      'ITAR Eligible',
+    ],
     portals: <RolePortal>[
       RolePortal(
         label: 'Blue Origin Careers',
@@ -577,6 +674,16 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Redondo Beach, El Segundo, Sunnyvale, or San Diego, CA',
     isWestCoast: true,
     isDefenseOrClearance: true,
+    salaryRange: r'$82k–$100k/yr (est.)',
+    workSetting: 'On-site or hybrid engineering campus',
+    typicalSchedule: '9/80 (every other Friday off)',
+    hiringWindow: 'Fall–Winter New-Grad',
+    keySkills: <String>[
+      'Python / MATLAB',
+      'Physics Simulation',
+      'Systems Verification',
+      'Clearance Eligible',
+    ],
     portals: <RolePortal>[
       RolePortal(
         label: 'Northrop Grumman Careers',
@@ -584,7 +691,7 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
       ),
       RolePortal(
         label: 'Lockheed Martin Careers',
-        url: 'https://www.lockheedmartinjobs.com/',
+        url: 'https://www.lockheedmartin.com/en-us/careers/index.html',
       ),
     ],
     axisPositions: <PreferenceAxis, double>{
@@ -637,8 +744,21 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Livermore or Berkeley, CA',
     isWestCoast: true,
     isDefenseOrClearance: true,
+    salaryRange: r'$62k–$80k/yr (est.)',
+    workSetting: 'On-site research laboratory',
+    typicalSchedule: 'Standard ~40 hrs/wk (9/80 at some labs)',
+    hiringWindow: 'Fall–Spring & Rolling',
+    keySkills: <String>[
+      'Experimental Physics',
+      'Python DAQ',
+      'Vacuum / Lasers',
+      'Error Analysis',
+    ],
     portals: <RolePortal>[
-      RolePortal(label: 'LLNL Careers', url: 'https://careers.llnl.gov/'),
+      RolePortal(
+        label: 'LLNL Careers',
+        url: 'https://www.llnl.gov/join-our-team/careers',
+      ),
       RolePortal(label: 'LBNL Careers', url: 'https://jobs.lbl.gov/'),
       RolePortal(
         label: 'Sandia Careers',
@@ -690,6 +810,16 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Laurel, MD (DC metro) or Pasadena, CA',
     isWestCoast: true,
     isDefenseOrClearance: true,
+    salaryRange: r'$82k–$104k/yr (est.)',
+    workSetting: 'On-site or hybrid applied research campus',
+    typicalSchedule: 'Standard ~40 hrs/wk (9/80 common)',
+    hiringWindow: 'Fall–Winter New-Grad',
+    keySkills: <String>[
+      'Scientific Python',
+      'Instrument Calibration',
+      'Monte Carlo',
+      'Technical Reports',
+    ],
     portals: <RolePortal>[
       RolePortal(
         label: 'JHU APL Careers',
@@ -744,10 +874,20 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Everett, WA; Foothill Ranch or San Diego, CA',
     isWestCoast: true,
     isDefenseOrClearance: false,
+    salaryRange: r'$85k–$110k/yr (est.)',
+    workSetting: 'On-site high-bay test facility',
+    typicalSchedule: '40–50 hrs; longer during shot campaigns',
+    hiringWindow: 'Spring Just-in-Time & Year-Round',
+    keySkills: <String>[
+      'Pulsed Power / LRC',
+      'PyVISA / DAQ',
+      'Python Analysis',
+      'Diagnostics',
+    ],
     portals: <RolePortal>[
       RolePortal(
         label: 'Helion Energy',
-        url: 'https://www.helionenergy.com/careers/',
+        url: 'https://www.helionenergy.com/careers',
       ),
       RolePortal(label: 'Zap Energy', url: 'https://www.zapenergy.com/careers'),
       RolePortal(label: 'TAE Technologies', url: 'https://tae.com/careers/'),
@@ -798,14 +938,24 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Palo Alto or Irvine, CA; Seattle, WA; nationwide',
     isWestCoast: true,
     isDefenseOrClearance: false,
+    salaryRange: r'$80k–$100k/yr (est.)',
+    workSetting: 'On-site device lab or clinical facility',
+    typicalSchedule: 'Standard ~40 hrs/wk',
+    hiringWindow: 'Fall–Spring & Year-Round',
+    keySkills: <String>[
+      'Verification Testing',
+      'Radiation / Safety',
+      'Calibration',
+      'FDA Documentation',
+    ],
     portals: <RolePortal>[
       RolePortal(
         label: 'Siemens Healthineers / Varian',
-        url: 'https://jobs.siemens-healthineers.com/',
+        url: 'https://careers.siemens-healthineers.com/global/en',
       ),
       RolePortal(
         label: 'Medtronic Careers',
-        url: 'https://jobs.medtronic.com/',
+        url: 'https://medtronic.wd1.myworkdayjobs.com/medtroniccareers',
       ),
     ],
     axisPositions: <PreferenceAxis, double>{
@@ -855,6 +1005,16 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Bay Area, Seattle, Portland, or hybrid nationwide',
     isWestCoast: true,
     isDefenseOrClearance: false,
+    salaryRange: r'$85k–$115k/yr (est.)',
+    workSetting: 'Hybrid or remote desk',
+    typicalSchedule: 'Standard ~40 hrs/wk',
+    hiringWindow: 'Fall–Spring & Year-Round',
+    keySkills: <String>[
+      'Python / C++',
+      'Git & Testing',
+      'Numerical Algorithms',
+      'Data Pipelines',
+    ],
     portals: <RolePortal>[
       RolePortal(
         label: 'LinkedIn Query',
@@ -912,6 +1072,16 @@ const List<RoleEntry> _seededRoles = <RoleEntry>[
     location: 'Major metros nationwide (often hybrid)',
     isWestCoast: false,
     isDefenseOrClearance: false,
+    salaryRange: r'$72k–$96k/yr (est.)',
+    workSetting: 'Hybrid or remote office',
+    typicalSchedule: 'Standard ~40 hrs/wk',
+    hiringWindow: 'Fall–Spring & Year-Round',
+    keySkills: <String>[
+      'Python / Pandas',
+      'SQL',
+      'Statistics & Modeling',
+      'Dashboards',
+    ],
     portals: <RolePortal>[
       RolePortal(
         label: 'LinkedIn Query',
@@ -1032,34 +1202,55 @@ const List<SearchResource> _searchResources = <SearchResource>[
     category: 'Employer Directories',
   ),
   SearchResource(
-    title: 'SPS Careers Toolbox',
-    subtitle: 'Worksheets translating physics labs and coursework into industry terms.',
-    url: 'https://www.spsnational.org/sites/all/careerstoolbox/',
+    title: 'AIP & SPS Student Career Resources',
+    subtitle: 'Guides and career pathways translating physics labs into industry roles.',
+    url: 'https://students.aip.org/careers',
     category: 'Employer Directories',
   ),
   SearchResource(
     title: 'APS Physics Jobs',
     subtitle:
-        'Filter strictly for Bachelor\'s degree and industry or government.',
-    url: 'https://jobs.aps.org/',
+        'Filter for Bachelor\'s degree and industry or government openings.',
+    url: 'https://www.apsphysicsjobs.com/',
+    category: 'Niche Job Boards',
+  ),
+  SearchResource(
+    title: 'Physics Today Jobs',
+    subtitle:
+        'Broad physics, engineering, lab, and technical industry listings.',
+    url: 'https://jobs.physicstoday.org/',
+    category: 'Niche Job Boards',
+  ),
+  SearchResource(
+    title: 'SPS Jobs (Undergrad & BS Physics)',
+    subtitle:
+        'Entry-level physics, lab technologist, and early-career openings.',
+    url: 'https://spsjobs.aip.org/',
     category: 'Niche Job Boards',
   ),
   SearchResource(
     title: 'SPIE Optics & Photonics Career Center',
     subtitle: 'Lasers, imaging, optical testing, and metrology openings.',
-    url: 'https://spie.org/jobs',
+    url: 'https://spie.org/careercenter',
+    category: 'Niche Job Boards',
+  ),
+  SearchResource(
+    title: 'Optica Work in Optics',
+    subtitle: 'Dedicated job board for optics, laser, and photonics employers.',
+    url: 'https://workinoptics.com/',
     category: 'Niche Job Boards',
   ),
   SearchResource(
     title: 'AIAA Aerospace Career Center',
     subtitle: 'Aerospace, propulsion, modeling, and systems engineering roles.',
-    url: 'https://careers.aiaa.org/',
+    url: 'https://careercenter.aiaa.org/',
     category: 'Niche Job Boards',
   ),
   SearchResource(
-    title: 'SEMI Semiconductor Careers',
-    subtitle: 'Chip fabrication, metrology, and equipment engineering roles.',
-    url: 'https://www.semi.org/en/workforce-development',
+    title: 'ChipPath (SEMI / NNME Semiconductor Jobs)',
+    subtitle:
+        'Live microelectronics, chip fab, metrology, and equipment openings.',
+    url: 'https://nnme.org/chippath/',
     category: 'Niche Job Boards',
   ),
   SearchResource(
@@ -1071,19 +1262,19 @@ const List<SearchResource> _searchResources = <SearchResource>[
   SearchResource(
     title: 'LinkedIn: Hardware / Optical / Systems + Physics',
     subtitle: '("Test Engineer" OR "Optical Engineer" OR "Systems Engineer") AND "Physics" AND New Grad',
-    url: 'https://www.linkedin.com/jobs/search/?keywords=(%22Test%20Engineer%22%20OR%20%22Optical%20Engineer%22%20OR%20%22Systems%20Engineer%22)%20AND%20%22Physics%22%20AND%20(%22Entry%20Level%22%20OR%20%22New%20Grad%22%20OR%20%22University%22)',
+    url: 'https://www.linkedin.com/jobs/search/?keywords=%28%22Test%20Engineer%22%20OR%20%22Optical%20Engineer%22%20OR%20%22Systems%20Engineer%22%29%20AND%20%22Physics%22%20AND%20%28%22Entry%20Level%22%20OR%20%22New%20Grad%22%20OR%20%22University%22%29',
     category: 'Smart Boolean Queries',
   ),
   SearchResource(
     title: 'LinkedIn: Process / Metrology / Applications + Physics',
     subtitle: '("Process Engineer" OR "Metrology" OR "Applications Engineer") AND "Physics" AND BS',
-    url: 'https://www.linkedin.com/jobs/search/?keywords=(%22Process%20Engineer%22%20OR%20%22Metrology%22%20OR%20%22Applications%20Engineer%22)%20AND%20%22Physics%22%20AND%20(%22BS%22%20OR%20%22Bachelor%22)',
+    url: 'https://www.linkedin.com/jobs/search/?keywords=%28%22Process%20Engineer%22%20OR%20%22Metrology%22%20OR%20%22Applications%20Engineer%22%29%20AND%20%22Physics%22%20AND%20%28%22BS%22%20OR%20%22Bachelor%22%29',
     category: 'Smart Boolean Queries',
   ),
   SearchResource(
     title: 'LinkedIn: Data / Modeling & Simulation + Physics',
     subtitle: '("Data Analyst" OR "Modeling and Simulation" OR "Scientific") AND "Physics" AND Junior',
-    url: 'https://www.linkedin.com/jobs/search/?keywords=(%22Data%20Analyst%22%20OR%20%22Modeling%20and%20Simulation%22%20OR%20%22Scientific%22)%20AND%20%22Physics%22%20AND%20(%22Junior%22%20OR%20%22Associate%22)',
+    url: 'https://www.linkedin.com/jobs/search/?keywords=%28%22Data%20Analyst%22%20OR%20%22Modeling%20and%20Simulation%22%20OR%20%22Scientific%22%29%20AND%20%22Physics%22%20AND%20%28%22Junior%22%20OR%20%22Associate%22%29',
     category: 'Smart Boolean Queries',
   ),
 ];

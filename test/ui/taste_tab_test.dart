@@ -63,6 +63,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Hardware Test or Calibration Engineer'), findsOneWidget);
+    expect(find.text('Est. Base Pay'), findsOneWidget);
+    expect(find.text(r'$76k–$92k/yr (est.)'), findsOneWidget);
+    expect(find.text('On-site hardware lab'), findsOneWidget);
+    expect(find.text('Standard ~40 hrs/wk'), findsOneWidget);
+    expect(find.text('PyVISA'), findsOneWidget);
     expect(find.text('Typical Tuesday'), findsOneWidget);
     expect(find.text('Why You Fit'), findsOneWidget);
     expect(find.text('Honest Tradeoff'), findsOneWidget);

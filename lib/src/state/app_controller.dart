@@ -254,6 +254,11 @@ class AppController extends ChangeNotifier {
     required bool isWestCoast,
     required bool isDefenseOrClearance,
     String portalUrl = '',
+    String salaryRange = '',
+    String workSetting = '',
+    String typicalSchedule = '',
+    String hiringWindow = '',
+    List<String> keySkills = const <String>[],
     List<String> dutyBullets = const <String>[],
     String tradeoffBullet = '',
   }) async {
@@ -304,6 +309,14 @@ class AppController extends ChangeNotifier {
           SeedCatalog.trackDefaults[track] ??
           SeedCatalog.trackDefaults[CareerTrackId.hardwareTest]!,
       statements: statements,
+      salaryRange: salaryRange.trim(),
+      workSetting: workSetting.trim(),
+      typicalSchedule: typicalSchedule.trim(),
+      hiringWindow: hiringWindow.trim(),
+      keySkills: keySkills
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList(),
       isCustom: true,
     );
     final updatedRoles = <RoleEntry>[..._localState.customRoles, role];
@@ -492,7 +505,12 @@ class AppController extends ChangeNotifier {
         ..writeln()
         ..writeln('## Would Try Roles');
       for (final role in wouldTryRoles) {
-        buffer.writeln('- ${role.title} (${role.company}) — ${role.location}');
+        final paySuffix = role.salaryRange.isEmpty
+            ? ''
+            : ' [${role.salaryRange}]';
+        buffer.writeln(
+          '- ${role.title} (${role.company}) - ${role.location}$paySuffix',
+        );
       }
     }
     return buffer.toString().trimRight();

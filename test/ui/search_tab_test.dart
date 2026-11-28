@@ -224,6 +224,11 @@ void main() {
           find.widgetWithText(TextFormField, 'Location'),
           'Santa Clara, CA',
         );
+        await tester.ensureVisible(find.text('Estimated Salary (optional)'));
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Estimated Salary (optional)'),
+          r'$82k-$98k/yr (est.)',
+        );
         await tester.ensureVisible(find.text('Posting URL (optional)'));
         await tester.enterText(
           find.widgetWithText(TextFormField, 'Posting URL (optional)'),
@@ -261,7 +266,9 @@ void main() {
         expect(saved.company, 'Coherent');
         expect(saved.track, CareerTrackId.opticsPhotonics);
         expect(saved.isWestCoast, isTrue);
+        expect(saved.salaryRange, r'$82k-$98k/yr (est.)');
         expect(saved.portals.first.url, 'https://jobs.example.com/laser-test');
+        expect(find.text(r'$82k-$98k/yr (est.)'), findsOneWidget);
         expect(
           find.text('Laser Integration Engineer — Coherent'),
           findsOneWidget,

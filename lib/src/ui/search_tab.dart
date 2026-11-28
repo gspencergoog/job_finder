@@ -247,6 +247,11 @@ class _CustomRoleTile extends StatelessWidget {
                 label: Text(locationLabel),
                 visualDensity: VisualDensity.compact,
               ),
+              if (role.salaryRange.isNotEmpty)
+                Chip(
+                  label: Text(role.salaryRange),
+                  visualDensity: VisualDensity.compact,
+                ),
               if (role.isWestCoast)
                 const Chip(
                   label: Text('West Coast'),
@@ -279,6 +284,7 @@ class _AddCustomRoleDialogState extends State<_AddCustomRoleDialog> {
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _companyController = TextEditingController();
   final TextEditingController _locationController = TextEditingController();
+  final TextEditingController _salaryController = TextEditingController();
   final TextEditingController _portalUrlController = TextEditingController();
   final TextEditingController _tradeoffController = TextEditingController();
   final List<TextEditingController> _dutyControllers = <TextEditingController>[
@@ -295,6 +301,7 @@ class _AddCustomRoleDialogState extends State<_AddCustomRoleDialog> {
     _titleController.dispose();
     _companyController.dispose();
     _locationController.dispose();
+    _salaryController.dispose();
     _portalUrlController.dispose();
     _tradeoffController.dispose();
     for (final c in _dutyControllers) {
@@ -391,6 +398,21 @@ class _AddCustomRoleDialogState extends State<_AddCustomRoleDialog> {
                           ),
                           validator: (value) =>
                               _validateOptionalMaxLength(value, 'Location', 80),
+                        ),
+                        const SizedBox(height: 12),
+                        TextFormField(
+                          controller: _salaryController,
+                          maxLength: 40,
+                          maxLengthEnforcement: MaxLengthEnforcement.none,
+                          decoration: const InputDecoration(
+                            labelText: 'Estimated Salary (optional)',
+                            hintText: 'e.g. \$80k-\$95k/yr (est.)',
+                          ),
+                          validator: (value) => _validateOptionalMaxLength(
+                            value,
+                            'Estimated salary',
+                            40,
+                          ),
                         ),
                         const SizedBox(height: 12),
                         TextFormField(
@@ -496,6 +518,7 @@ class _AddCustomRoleDialogState extends State<_AddCustomRoleDialog> {
       isWestCoast: _isWestCoast,
       isDefenseOrClearance: _isDefenseOrClearance,
       portalUrl: _portalUrlController.text,
+      salaryRange: _salaryController.text,
       dutyBullets: duties,
       tradeoffBullet: _tradeoffController.text,
     );

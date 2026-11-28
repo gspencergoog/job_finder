@@ -289,6 +289,11 @@ class RoleEntry {
     required this.portals,
     required this.axisPositions,
     required this.statements,
+    this.salaryRange = '',
+    this.workSetting = '',
+    this.typicalSchedule = '',
+    this.hiringWindow = '',
+    this.keySkills = const <String>[],
     this.isCustom = false,
   });
 
@@ -322,6 +327,21 @@ class RoleEntry {
   /// Tappable duty, fit, and tradeoff statements shown on the card.
   final List<StatementItem> statements;
 
+  /// Estimated entry-level base salary range (e.g. `$76k-$92k/yr (est.)`).
+  final String salaryRange;
+
+  /// Typical physical work setting (e.g. `On-site hardware lab`, `Hybrid`).
+  final String workSetting;
+
+  /// Typical weekly schedule or cadence (e.g. `Standard ~40 hrs/wk`, `9/80`).
+  final String typicalSchedule;
+
+  /// Primary recruiting cadence (e.g. `Fall-Winter New-Grad`, `Spring Just-in-Time`).
+  final String hiringWindow;
+
+  /// Key technical and communication skills highlighted in postings.
+  final List<String> keySkills;
+
   /// Whether this role was created by the user or imported via a `#b=` bundle.
   final bool isCustom;
 
@@ -343,6 +363,11 @@ class RoleEntry {
       for (final entry in axisPositions.entries) entry.key.name: entry.value,
     },
     'st': statements.map((s) => s.toJson()).toList(),
+    if (salaryRange.isNotEmpty) 'sr': salaryRange,
+    if (workSetting.isNotEmpty) 'ws': workSetting,
+    if (typicalSchedule.isNotEmpty) 'sc': typicalSchedule,
+    if (hiringWindow.isNotEmpty) 'hw': hiringWindow,
+    if (keySkills.isNotEmpty) 'ks': keySkills,
     if (isCustom) 'cu': true,
   };
 
@@ -354,6 +379,7 @@ class RoleEntry {
     final portals = _parsePortals(json['po']);
     final statements = _parseStatements(json['st']);
     final axes = _parseAxisPositions(json['ax'], fallbackAxes);
+    final skills = _parseStringList(json['ks']);
     return RoleEntry(
       id: _readString(json['id'], fallback: 'custom-role'),
       track: CareerTrackId.fromWire(json['tr']),
@@ -365,6 +391,11 @@ class RoleEntry {
       portals: List<RolePortal>.unmodifiable(portals),
       axisPositions: Map<PreferenceAxis, double>.unmodifiable(axes),
       statements: List<StatementItem>.unmodifiable(statements),
+      salaryRange: _readString(json['sr']),
+      workSetting: _readString(json['ws']),
+      typicalSchedule: _readString(json['sc']),
+      hiringWindow: _readString(json['hw']),
+      keySkills: List<String>.unmodifiable(skills),
       isCustom: json['cu'] != false,
     );
   }
@@ -757,6 +788,18 @@ String _readString(Object? value, {String fallback = ''}) =>
 
 int _readInt(Object? value, {required int fallback}) =>
     value is int ? value : fallback;
+
+List<String> _parseStringList(Object? raw) {
+  final result = <String>[];
+  if (raw is List) {
+    for (final item in raw) {
+      if (item is String && item.trim().isNotEmpty) {
+        result.add(item.trim());
+      }
+    }
+  }
+  return result;
+}
 
 List<RolePortal> _parsePortals(Object? raw) {
   final result = <RolePortal>[];
