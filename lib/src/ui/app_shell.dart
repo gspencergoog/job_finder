@@ -89,9 +89,11 @@ class _AppShellState extends State<AppShell> {
   }
 
   void _onControllerChanged() {
-    if (!mounted) return;
-    _maybeShowStatusNotice();
-    _maybeOpenBundlePrompt();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _maybeShowStatusNotice();
+      _maybeOpenBundlePrompt();
+    });
   }
 
   void _maybeShowStatusNotice() {

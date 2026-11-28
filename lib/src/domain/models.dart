@@ -533,52 +533,57 @@ class UserState {
     Map<CareerTrackId, Map<PreferenceAxis, double>>? trackDefaults,
   }) {
     final sv = _readInt(json['sv'], fallback: currentSchemaVersion);
-    final reactions = <String, RoleReaction>{};
-    final rawRx = json['rx'];
-    if (rawRx is Map) {
-      for (final entry in rawRx.entries) {
-        if (entry.key is String && entry.value is Map) {
-          final parsed = RoleReaction.fromJson(
-            _toStringKeyMap(entry.value as Map),
-          );
-          if (!parsed.isEmpty) {
-            reactions[entry.key as String] = parsed;
-          }
-        }
-      }
-    }
-    final customRoles = <RoleEntry>[];
-    final rawCr = json['cr'];
-    if (rawCr is List) {
-      for (final item in rawCr) {
-        if (item is Map) {
-          final map = _toStringKeyMap(item);
-          final track = CareerTrackId.fromWire(map['tr']);
-          customRoles.add(
-            RoleEntry.fromJson(map, fallbackAxes: trackDefaults?[track]),
-          );
-        }
-      }
-    }
-    final resumeEdits = <String, String>{};
-    final rawRm = json['rm'];
-    if (rawRm is Map) {
-      for (final entry in rawRm.entries) {
-        if (entry.key is String && entry.value is String) {
-          resumeEdits[entry.key as String] = entry.value as String;
-        }
-      }
-    }
     final parsedTs = DateTime.tryParse(_readString(json['ts']))?.toUtc();
     return UserState(
       schemaVersion: sv,
-      reactions: reactions,
-      customRoles: customRoles,
-      resumeEdits: resumeEdits,
+      reactions: _parseReactions(json['rx']),
+      customRoles: _parseCustomRoles(json['cr'], trackDefaults),
+      resumeEdits: _parseResumeEdits(json['rm']),
       updatedAtUtc:
           parsedTs ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
     );
   }
+}
+
+Map<String, RoleReaction> _parseReactions(Object? rawRx) {
+  final reactions = <String, RoleReaction>{};
+  if (rawRx is! Map) return reactions;
+  for (final entry in rawRx.entries) {
+    if (entry.key is! String || entry.value is! Map) continue;
+    final parsed = RoleReaction.fromJson(_toStringKeyMap(entry.value as Map));
+    if (!parsed.isEmpty) {
+      reactions[entry.key as String] = parsed;
+    }
+  }
+  return reactions;
+}
+
+List<RoleEntry> _parseCustomRoles(
+  Object? rawCr,
+  Map<CareerTrackId, Map<PreferenceAxis, double>>? trackDefaults,
+) {
+  final customRoles = <RoleEntry>[];
+  if (rawCr is! List) return customRoles;
+  for (final item in rawCr) {
+    if (item is! Map) continue;
+    final map = _toStringKeyMap(item);
+    final track = CareerTrackId.fromWire(map['tr']);
+    customRoles.add(
+      RoleEntry.fromJson(map, fallbackAxes: trackDefaults?[track]),
+    );
+  }
+  return customRoles;
+}
+
+Map<String, String> _parseResumeEdits(Object? rawRm) {
+  final resumeEdits = <String, String>{};
+  if (rawRm is! Map) return resumeEdits;
+  for (final entry in rawRm.entries) {
+    if (entry.key is String && entry.value is String) {
+      resumeEdits[entry.key as String] = entry.value as String;
+    }
+  }
+  return resumeEdits;
 }
 
 /// Shareable bundle of curated postings encoded into `#b=` URL hashes.
