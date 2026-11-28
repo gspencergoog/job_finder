@@ -1,0 +1,62 @@
+{
+  "sv": 1,
+  "rx": {
+    "tektronix-hardware-test": {
+      "v": "wouldTry",
+      "ch": {
+        "t1-r1-s1": "liked",
+        "t1-r1-s2": "liked",
+        "t1-r1-s4": "disliked"
+      },
+      "no": "Love the oscilloscope and PyVISA bench work"
+    },
+    "blueorigin-spacex-test": {
+      "v": "hardNo",
+      "re": ["hoursIntensity", "defenseClearance"],
+      "no": "Cool hardware, worried about long launch weeks"
+    },
+    "keysight-applications": {
+      "v": "wouldTry",
+      "ch": {
+        "t4-r7-s1": "liked"
+      }
+    }
+  },
+  "cr": [
+    {
+      "id": "custom-coherent-optics-test",
+      "tr": "opticsPhotonics",
+      "ti": "Associate Photonics Test Engineer",
+      "co": "Coherent",
+      "lo": "Santa Clara, CA",
+      "wc": true,
+      "df": false,
+      "po": [
+        {
+          "l": "Coherent Careers",
+          "u": "https://www.coherent.com/company/careers"
+        }
+      ],
+      "ax": {
+        "hardwareVsCode": 0.2,
+        "researchVsProcess": 0.45,
+        "startupVsEnterprise": 0.6,
+        "labVsDesk": 0.15,
+        "commercialVsDefense": 0.1
+      },
+      "st": [
+        {
+          "id": "custom-coherent-d1",
+          "c": "typicalTuesday",
+          "t": "Align laser test stations and automate power logging.",
+          "a": ["hardwareVsCode", "labVsDesk"]
+        }
+      ],
+      "cu": true
+    }
+  ],
+  "rm": {
+    "hardware-test": "Automated nonlinear LRC bench measurements using Python and PyVISA."
+  },
+  "ts": "2026-11-28T18:00:00.000Z"
+}
