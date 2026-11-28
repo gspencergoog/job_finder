@@ -1,2 +1,29 @@
-# job_finder
-Physics Undergrad Job Finder
+# Physics Job Explorer
+
+A local-first Flutter Web PWA helping physics undergraduates explore concrete entry-level career tracks, react to real roles, decode hidden work preferences, and share snapshots without accounts or a backend server.
+
+## Features
+
+- **Tasting Deck & 8-Track Explorer**: Browse 16 concrete roles across 8 physics bachelor career tracks, cycle accessible `+` and `-` statement chips, record `Would try` / `Maybe` / `Hard no` reactions with optional dealbreaker tags, and undo accidental taps.
+- **5-Axis Preference Decoder**: Automatically decodes reactions across five practical dimensions (Daily Medium, Problem Style, Organization Scale, Work Environment, and Industry Boundary) while routing non-axis dealbreakers into a dedicated Guardrails card.
+- **Resume Bullet Translator & Search Companion**: Adapt generic lab-automation, modeling, systems, and leadership resume templates locally, add custom live postings, launch AIP/SPIE/APS/SEMI/LinkedIn queries, browse 10 hiring hubs, and track the 2026–2027 hiring waves.
+- **Zero-Backend Sharing & Backup**: Saves automatically to browser `localStorage` (`job_finder_v1_state`) and shares snapshots via compressed `#s=` / `#b=` URL hashes, one-tap clipboard JSON (for email), readable Markdown summaries, and `.json` file backups.
+
+## Local Development
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run -d chrome
+```
+
+## Production Build & GitHub Pages Deployment
+
+Build with the repository subpath base href:
+
+```bash
+flutter build web --release --base-href /job_finder/
+```
+
+Pushing to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which runs `flutter analyze`, `flutter test`, and deploys `build/web` to GitHub Pages (`Settings -> Pages -> Source: GitHub Actions`).
