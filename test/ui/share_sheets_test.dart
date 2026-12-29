@@ -121,6 +121,8 @@ void main() {
         });
 
         await controller.setResumeEdit('hardware-test', 'Custom resume line');
+        await controller.toggleActionItem('p1-suli');
+        await controller.setActionNote('p1-suli', 'Private advisor note');
         final copiedTexts = <String>[];
         final browserActions = InMemoryBrowserActions();
 
@@ -146,16 +148,22 @@ void main() {
         await tester.tap(find.text('Copy JSON'));
         await tester.pumpAndSettle();
         expect(copiedTexts, hasLength(1));
+        expect(copiedTexts.first.contains('"ac"'), isTrue);
         expect(copiedTexts.first.contains('"rm"'), isFalse);
+        expect(copiedTexts.first.contains('"an"'), isFalse);
 
-        await tester.tap(find.text('Include local resume edits'));
+        await tester.tap(
+          find.text('Include local resume and action-plan notes'),
+        );
         await tester.pumpAndSettle();
 
         await tester.tap(find.text('Copy JSON'));
         await tester.pumpAndSettle();
         expect(copiedTexts, hasLength(2));
         expect(copiedTexts.last.contains('"rm"'), isTrue);
+        expect(copiedTexts.last.contains('"an"'), isTrue);
         expect(copiedTexts.last.contains('Custom resume line'), isTrue);
+        expect(copiedTexts.last.contains('Private advisor note'), isTrue);
       },
     );
 
@@ -268,7 +276,9 @@ void main() {
           findsOneWidget,
         );
 
-        await tester.tap(find.text('Export Custom Role Bundle (#b=)'));
+        final exportBundleFinder = find.text('Export Custom Role Bundle (#b=)');
+        await tester.ensureVisible(exportBundleFinder);
+        await tester.tap(exportBundleFinder);
         await tester.pumpAndSettle();
 
         expect(copiedTexts, hasLength(1));

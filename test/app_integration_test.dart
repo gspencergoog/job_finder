@@ -297,5 +297,45 @@ void main() {
         expect(find.text('Download Raw Backup'), findsOneWidget);
       },
     );
+
+    testWidgets(
+      'navigates to 4th Plan tab on mobile and desktop and toggles checklist progress',
+      (tester) async {
+        for (final size in const <Size>[Size(375, 812), Size(1280, 800)]) {
+          await setViewport(tester, size);
+          final store = InMemoryStateStore();
+          final urlAdapter = InMemoryUrlFragmentAdapter();
+          final browserActions = InMemoryBrowserActions();
+          final controller = AppController(
+            store: store,
+            urlFragmentAdapter: urlAdapter,
+          );
+          await controller.initialize();
+          addTearDown(() async {
+            controller.dispose();
+            await urlAdapter.dispose();
+          });
+
+          await tester.pumpWidget(
+            JobFinderApp(
+              controller: controller,
+              browserActions: browserActions,
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          await tester.tap(find.text('Plan'));
+          await tester.pumpAndSettle();
+          expect(find.text('Completed 0 of 14 items'), findsOneWidget);
+
+          await tester.tap(
+            find.byKey(const ValueKey<String>('action-checkbox-p1-suli')),
+          );
+          await tester.pumpAndSettle();
+          expect(find.text('Completed 1 of 14 items'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        }
+      },
+    );
   });
 }

@@ -12,6 +12,7 @@ enum _TasteSubView { deck, tracks }
 
 enum _TrackFilter {
   all('All'),
+  openNow('Open Now'),
   westCoast('West Coast'),
   commercialOnly('Commercial Only'),
   unrated('Unrated');
@@ -330,6 +331,7 @@ class _RoleHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final sentiment = ChipSentimentColors.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -337,6 +339,17 @@ class _RoleHeader extends StatelessWidget {
           spacing: 8,
           runSpacing: 6,
           children: <Widget>[
+            _InfoPill(
+              label: role.isOpenListing
+                  ? 'Open Now · Apply'
+                  : (role.isCustom ? 'Custom Role' : 'Sample Role · Watch'),
+              background: role.isOpenListing
+                  ? sentiment.likedBackground
+                  : scheme.surfaceContainerHighest,
+              foreground: role.isOpenListing
+                  ? sentiment.likedForeground
+                  : scheme.onSurfaceVariant,
+            ),
             _InfoPill(
               label: role.track.displayName,
               background: scheme.secondaryContainer,
@@ -419,6 +432,7 @@ class _RoleHeader extends StatelessWidget {
 
 bool _hasRoleFacts(RoleEntry role) =>
     role.salaryRange.isNotEmpty ||
+    role.applyDeadline.isNotEmpty ||
     role.workSetting.isNotEmpty ||
     role.typicalSchedule.isNotEmpty ||
     role.hiringWindow.isNotEmpty ||
@@ -447,6 +461,13 @@ class _RoleFactsCard extends StatelessWidget {
             spacing: 14,
             runSpacing: 8,
             children: <Widget>[
+              if (role.applyDeadline.isNotEmpty)
+                _RoleFactItem(
+                  icon: Icons.event_outlined,
+                  label: 'Apply Deadline',
+                  value: role.applyDeadline,
+                  emphasize: true,
+                ),
               if (role.salaryRange.isNotEmpty)
                 _RoleFactItem(
                   icon: Icons.payments_outlined,
@@ -1032,6 +1053,7 @@ class _TrackExplorerViewState extends State<TrackExplorerView> {
   bool _matchesFilter(RoleEntry role) {
     return switch (_filter) {
       _TrackFilter.all => true,
+      _TrackFilter.openNow => role.isOpenListing,
       _TrackFilter.westCoast => role.isWestCoast,
       _TrackFilter.commercialOnly => !role.isDefenseOrClearance,
       _TrackFilter.unrated =>

@@ -55,6 +55,7 @@ void main() {
 
           expect(tester.takeException(), isNull);
           expect(find.text('Custom Posting Intake'), findsOneWidget);
+          expect(find.text('Target Employers to Watch'), findsOneWidget);
           expect(find.text('Smart Board & Query Launcher'), findsOneWidget);
           expect(find.text('Employer Directories'), findsOneWidget);
           expect(find.text('Niche Job Boards'), findsOneWidget);
@@ -297,6 +298,36 @@ void main() {
       final buttonFinder = find.widgetWithText(FilledButton, 'Add Custom Role');
       final button = tester.widget<FilledButton>(buttonFinder);
       expect(button.onPressed, isNull);
+    });
+
+    testWidgets('invokes onOpenPlan when tapping Open Action Plan button', (
+      tester,
+    ) async {
+      final urlAdapter = InMemoryUrlFragmentAdapter();
+      final controller = await _createInitializedController(
+        urlAdapter: urlAdapter,
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await urlAdapter.dispose();
+      });
+
+      var openedPlan = false;
+      await tester.pumpWidget(
+        _wrapWithApp(
+          SearchTab(
+            controller: controller,
+            onOpenPlan: () => openedPlan = true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final openPlanFinder = find.text('Open Action Plan');
+      await tester.ensureVisible(openPlanFinder);
+      await tester.tap(openPlanFinder);
+      await tester.pumpAndSettle();
+      expect(openedPlan, isTrue);
     });
   });
 }

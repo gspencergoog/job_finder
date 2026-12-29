@@ -3,10 +3,13 @@ library;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../domain/models.dart';
 import '../state/app_controller.dart';
+import 'ui_actions.dart';
+
+export 'ui_actions.dart'
+    show ExternalUrlLauncher, launchSafeExternalUrl, parseSafeExternalUri;
 
 /// Filter options for the Geographic Hubs directory.
 enum _HubFilter {
@@ -27,12 +30,23 @@ const List<String> _resourceCategoryOrder = <String>[
 ];
 
 /// Search Companion tab combining custom role intake, curated boards,
-/// geographic hubs, and the 2026-2027 hiring-wave calendar.
+/// target employers to watch, geographic hubs, and the 2026-2027 hiring-wave calendar.
 class SearchTab extends StatefulWidget {
-  const SearchTab({super.key, required this.controller});
+  const SearchTab({
+    super.key,
+    required this.controller,
+    this.onOpenPlan,
+    this.launchExternalUrl,
+  });
 
   /// Application state controller supplying catalog and custom roles.
   final AppController controller;
+
+  /// Optional callback navigating to the 4th Action Plan tab.
+  final VoidCallback? onOpenPlan;
+
+  /// Optional external URL launcher override for tests.
+  final ExternalUrlLauncher? launchExternalUrl;
 
   @override
   State<SearchTab> createState() => _SearchTabState();
@@ -59,10 +73,17 @@ class _SearchTabState extends State<SearchTab> {
                     customRoles: controller.activeState.customRoles,
                     isReadOnly: controller.isViewingSnapshot,
                     onAddRolePressed: () => _openAddCustomRoleDialog(context),
+                    launchExternalUrl: widget.launchExternalUrl,
+                  ),
+                  const SizedBox(height: 24),
+                  _TargetEmployersSection(
+                    employers: controller.catalog.targetEmployers,
+                    launchExternalUrl: widget.launchExternalUrl,
                   ),
                   const SizedBox(height: 24),
                   _SearchResourcesSection(
                     resources: controller.catalog.searchResources,
+                    launchExternalUrl: widget.launchExternalUrl,
                   ),
                   const SizedBox(height: 24),
                   _GeographicHubsSection(
@@ -74,6 +95,7 @@ class _SearchTabState extends State<SearchTab> {
                   const SizedBox(height: 24),
                   _HiringCalendarSection(
                     milestones: controller.catalog.hiringMilestones,
+                    onOpenPlan: widget.onOpenPlan,
                   ),
                 ],
               ),
@@ -138,11 +160,13 @@ class _CustomIntakeSection extends StatelessWidget {
     required this.customRoles,
     required this.isReadOnly,
     required this.onAddRolePressed,
+    this.launchExternalUrl,
   });
 
   final List<RoleEntry> customRoles;
   final bool isReadOnly;
   final VoidCallback onAddRolePressed;
+  final ExternalUrlLauncher? launchExternalUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -187,7 +211,11 @@ class _CustomIntakeSection extends StatelessWidget {
             else
               Column(
                 children: <Widget>[
-                  for (final role in customRoles) _CustomRoleTile(role: role),
+                  for (final role in customRoles)
+                    _CustomRoleTile(
+                      role: role,
+                      launchExternalUrl: launchExternalUrl,
+                    ),
                 ],
               ),
           ],
@@ -198,9 +226,10 @@ class _CustomIntakeSection extends StatelessWidget {
 }
 
 class _CustomRoleTile extends StatelessWidget {
-  const _CustomRoleTile({required this.role});
+  const _CustomRoleTile({required this.role, this.launchExternalUrl});
 
   final RoleEntry role;
+  final ExternalUrlLauncher? launchExternalUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -230,7 +259,10 @@ class _CustomRoleTile extends StatelessWidget {
                 IconButton(
                   tooltip: 'Open posting',
                   icon: const Icon(Icons.open_in_new, size: 18),
-                  onPressed: () => _openExternalUrl(role.portals.first.url),
+                  onPressed: () => launchSafeExternalUrl(
+                    role.portals.first.url,
+                    launcher: launchExternalUrl,
+                  ),
                 ),
             ],
           ),
@@ -592,10 +624,71 @@ class _DutyBulletsEditor extends StatelessWidget {
   }
 }
 
+class _TargetEmployersSection extends StatelessWidget {
+  const _TargetEmployersSection({
+    required this.employers,
+    this.launchExternalUrl,
+  });
+
+  final List<TargetEmployer> employers;
+  final ExternalUrlLauncher? launchExternalUrl;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            const _SectionHeader(
+              icon: Icons.bookmark_added_outlined,
+              title: 'Target Employers to Watch',
+              subtitle: 'West Coast labs and hardware employers posting rolling winter and spring BS-level roles.',
+            ),
+            const SizedBox(height: 12),
+            for (final employer in employers)
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 2,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                title: Text(
+                  '${employer.name} (${employer.location})',
+                  style: textTheme.titleSmall,
+                ),
+                subtitle: Text(
+                  employer.focus,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+                trailing: const Icon(Icons.open_in_new, size: 18),
+                onTap: () => launchSafeExternalUrl(
+                  employer.boardUrl,
+                  launcher: launchExternalUrl,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _SearchResourcesSection extends StatelessWidget {
-  const _SearchResourcesSection({required this.resources});
+  const _SearchResourcesSection({
+    required this.resources,
+    this.launchExternalUrl,
+  });
 
   final List<SearchResource> resources;
+  final ExternalUrlLauncher? launchExternalUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -632,7 +725,10 @@ class _SearchResourcesSection extends StatelessWidget {
                   title: Text(item.title),
                   subtitle: Text(item.subtitle),
                   trailing: const Icon(Icons.open_in_new, size: 18),
-                  onTap: () => _openExternalUrl(item.url),
+                  onTap: () => launchSafeExternalUrl(
+                    item.url,
+                    launcher: launchExternalUrl,
+                  ),
                 ),
             ],
           ],
@@ -751,9 +847,10 @@ class _GeographicHubTile extends StatelessWidget {
 }
 
 class _HiringCalendarSection extends StatelessWidget {
-  const _HiringCalendarSection({required this.milestones});
+  const _HiringCalendarSection({required this.milestones, this.onOpenPlan});
 
   final List<HiringWaveMilestone> milestones;
+  final VoidCallback? onOpenPlan;
 
   @override
   Widget build(BuildContext context) {
@@ -770,6 +867,14 @@ class _HiringCalendarSection extends StatelessWidget {
               title: 'Hiring-Wave Calendar',
               subtitle: 'Structured new-grad waves and monthly action checklist through June 2027.',
             ),
+            if (onOpenPlan != null) ...<Widget>[
+              const SizedBox(height: 12),
+              FilledButton.tonalIcon(
+                onPressed: onOpenPlan,
+                icon: const Icon(Icons.checklist_outlined),
+                label: const Text('Open Action Plan'),
+              ),
+            ],
             const SizedBox(height: 12),
             for (final milestone in milestones)
               Container(
@@ -860,15 +965,3 @@ bool _matchesHubFilter(GeographicHub hub, _HubFilter filter) =>
       _HubFilter.westCoast => hub.isWestCoast,
       _HubFilter.national => !hub.isWestCoast,
     };
-
-Future<void> _openExternalUrl(String rawUrl) async {
-  final uri = Uri.tryParse(rawUrl.trim());
-  if (uri == null) return;
-  final scheme = uri.scheme.toLowerCase();
-  if (scheme != 'http' && scheme != 'https') return;
-  try {
-    await launchUrl(uri, mode: LaunchMode.platformDefault);
-  } on Object {
-    // Ignore launch failures on headless test or restricted environments.
-  }
-}
