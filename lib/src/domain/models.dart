@@ -3,6 +3,23 @@
 /// This library is pure Dart with no Flutter or browser dependencies.
 library;
 
+/// Maximum length of a per-item local Action Plan note.
+const int kMaxActionNoteChars = 500;
+
+/// Maximum length of a persisted Action Plan item or leaf ID.
+const int kMaxActionIdChars = 64;
+
+/// Maximum number of persisted completed Action Plan leaf IDs.
+const int kMaxCompletedActionIds = 200;
+
+/// Maximum number of persisted Action Plan note entries.
+const int kMaxActionNoteEntries = 50;
+
+/// Clamps [raw] to [kMaxActionNoteChars] characters.
+String clampActionNote(String raw) => raw.length <= kMaxActionNoteChars
+    ? raw
+    : raw.substring(0, kMaxActionNoteChars);
+
 /// The eight physics bachelor career tracks.
 enum CareerTrackId {
   hardwareTest('Hardware Test & Lab Automation'),
@@ -294,6 +311,8 @@ class RoleEntry {
     this.typicalSchedule = '',
     this.hiringWindow = '',
     this.keySkills = const <String>[],
+    this.isOpenListing = false,
+    this.applyDeadline = '',
     this.isCustom = false,
   });
 
@@ -342,6 +361,12 @@ class RoleEntry {
   /// Key technical and communication skills highlighted in postings.
   final List<String> keySkills;
 
+  /// Whether this role is a verified currently open live requisition.
+  final bool isOpenListing;
+
+  /// Application deadline or rolling status shown on open listings.
+  final String applyDeadline;
+
   /// Whether this role was created by the user or imported via a `#b=` bundle.
   final bool isCustom;
 
@@ -368,6 +393,8 @@ class RoleEntry {
     if (typicalSchedule.isNotEmpty) 'sc': typicalSchedule,
     if (hiringWindow.isNotEmpty) 'hw': hiringWindow,
     if (keySkills.isNotEmpty) 'ks': keySkills,
+    if (isOpenListing) 'ol': true,
+    if (applyDeadline.isNotEmpty) 'ad': applyDeadline,
     if (isCustom) 'cu': true,
   };
 
@@ -396,6 +423,8 @@ class RoleEntry {
       typicalSchedule: _readString(json['sc']),
       hiringWindow: _readString(json['hw']),
       keySkills: List<String>.unmodifiable(skills),
+      isOpenListing: json['ol'] == true,
+      applyDeadline: _readString(json['ad']),
       isCustom: json['cu'] != false,
     );
   }
@@ -498,10 +527,14 @@ class UserState {
     Map<String, RoleReaction> reactions = const <String, RoleReaction>{},
     List<RoleEntry> customRoles = const <RoleEntry>[],
     Map<String, String> resumeEdits = const <String, String>{},
+    Set<String> completedActionIds = const <String>{},
+    Map<String, String> actionNotes = const <String, String>{},
     DateTime? updatedAtUtc,
   }) : reactions = Map<String, RoleReaction>.unmodifiable(reactions),
        customRoles = List<RoleEntry>.unmodifiable(customRoles),
        resumeEdits = Map<String, String>.unmodifiable(resumeEdits),
+       completedActionIds = Set<String>.unmodifiable(completedActionIds),
+       actionNotes = Map<String, String>.unmodifiable(actionNotes),
        updatedAtUtc = (updatedAtUtc ?? DateTime.now().toUtc()).toUtc();
 
   /// Wire and storage schema version (must equal `1`).
@@ -516,6 +549,12 @@ class UserState {
   /// Locally edited resume bullet overrides keyed by template ID.
   final Map<String, String> resumeEdits;
 
+  /// Completed leaf IDs for the Action Plan checklist (`"ac"`).
+  final Set<String> completedActionIds;
+
+  /// Private per-item Action Plan notes keyed by `ActionPlanItem.id` (`"an"`).
+  final Map<String, String> actionNotes;
+
   /// Last mutation timestamp in UTC.
   final DateTime updatedAtUtc;
 
@@ -528,6 +567,8 @@ class UserState {
     Map<String, RoleReaction>? reactions,
     List<RoleEntry>? customRoles,
     Map<String, String>? resumeEdits,
+    Set<String>? completedActionIds,
+    Map<String, String>? actionNotes,
     DateTime? updatedAtUtc,
   }) {
     return UserState(
@@ -535,25 +576,32 @@ class UserState {
       reactions: reactions ?? this.reactions,
       customRoles: customRoles ?? this.customRoles,
       resumeEdits: resumeEdits ?? this.resumeEdits,
+      completedActionIds: completedActionIds ?? this.completedActionIds,
+      actionNotes: actionNotes ?? this.actionNotes,
       updatedAtUtc: updatedAtUtc ?? DateTime.now().toUtc(),
     );
   }
 
   /// Serializes this state using compact wire keys.
   ///
-  /// When [includeResumeEdits] is false, [resumeEdits] is omitted so personal
-  /// resume wording stays local unless explicitly shared.
+  /// When [includeResumeEdits] is false, [resumeEdits] and [actionNotes] are
+  /// omitted so private local notes stay local unless explicitly shared.
+  /// [completedActionIds] is always included when non-empty so shared `#s=`
+  /// snapshots report checklist progress.
   Map<String, Object?> toJson({bool includeResumeEdits = true}) {
     final compactReactions = <String, Object?>{
       for (final entry in reactions.entries)
         if (!entry.value.isEmpty) entry.key: entry.value.toJson(),
     };
+    final sortedActions = completedActionIds.toList()..sort();
     return <String, Object?>{
       'sv': schemaVersion,
       'rx': compactReactions,
       if (customRoles.isNotEmpty)
         'cr': customRoles.map((r) => r.toJson()).toList(),
       if (includeResumeEdits && resumeEdits.isNotEmpty) 'rm': resumeEdits,
+      if (sortedActions.isNotEmpty) 'ac': sortedActions,
+      if (includeResumeEdits && actionNotes.isNotEmpty) 'an': actionNotes,
       'ts': updatedAtUtc.toUtc().toIso8601String(),
     };
   }
@@ -570,6 +618,8 @@ class UserState {
       reactions: _parseReactions(json['rx']),
       customRoles: _parseCustomRoles(json['cr'], trackDefaults),
       resumeEdits: _parseResumeEdits(json['rm']),
+      completedActionIds: _parseCompletedActionIds(json['ac']),
+      actionNotes: _parseActionNotes(json['an']),
       updatedAtUtc:
           parsedTs ?? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
     );
@@ -615,6 +665,34 @@ Map<String, String> _parseResumeEdits(Object? rawRm) {
     }
   }
   return resumeEdits;
+}
+
+Set<String> _parseCompletedActionIds(Object? rawAc) {
+  final ids = <String>{};
+  if (rawAc is! List) return ids;
+  for (final item in rawAc) {
+    if (ids.length >= kMaxCompletedActionIds) break;
+    if (item is! String) continue;
+    final trimmed = item.trim();
+    if (trimmed.isEmpty || trimmed.length > kMaxActionIdChars) continue;
+    ids.add(trimmed);
+  }
+  return ids;
+}
+
+Map<String, String> _parseActionNotes(Object? rawAn) {
+  final notes = <String, String>{};
+  if (rawAn is! Map) return notes;
+  for (final entry in rawAn.entries) {
+    if (notes.length >= kMaxActionNoteEntries) break;
+    if (entry.key is! String || entry.value is! String) continue;
+    final key = (entry.key as String).trim();
+    if (key.isEmpty || key.length > kMaxActionIdChars) continue;
+    final clamped = clampActionNote(entry.value as String);
+    if (clamped.trim().isEmpty) continue;
+    notes[key] = clamped;
+  }
+  return notes;
 }
 
 /// Shareable bundle of curated postings encoded into `#b=` URL hashes.
@@ -775,6 +853,84 @@ class HiringWaveMilestone {
   final String timeframe;
   final String goal;
   final String actions;
+}
+
+/// Curated employer to watch when BS entry-level requisitions post on a rolling basis.
+class TargetEmployer {
+  const TargetEmployer({
+    required this.name,
+    required this.location,
+    required this.focus,
+    required this.boardLabel,
+    required this.boardUrl,
+  });
+
+  final String name;
+  final String location;
+  final String focus;
+  final String boardLabel;
+  final String boardUrl;
+}
+
+/// Four-phase grouping for the interactive Action Plan checklist.
+enum ActionPhase {
+  sprint1Setup('Sprint 1', 'Dec 29 – Jan 10'),
+  sprint2Resumes('Sprint 2', 'Jan 11 – Jan 25'),
+  sprint3Outreach('Sprint 3', 'Jan 26 – Feb 15'),
+  spring2027('Spring 2027', 'Feb 16 – Jun 2027');
+
+  const ActionPhase(this.label, this.window);
+
+  /// Short chip and section title.
+  final String label;
+
+  /// Human-readable date range for the sprint.
+  final String window;
+}
+
+/// Checkable sub-step nested inside an [ActionPlanItem].
+class ActionSubStep {
+  const ActionSubStep({required this.id, required this.label});
+
+  final String id;
+  final String label;
+}
+
+/// Copyable PII-free template block rendered inside an expanded [ActionPlanItem].
+class ActionCopyTemplate {
+  const ActionCopyTemplate({required this.title, required this.body});
+
+  final String title;
+  final String body;
+}
+
+/// Checkable item displayed in `PlanTab`.
+class ActionPlanItem {
+  const ActionPlanItem({
+    required this.id,
+    required this.phase,
+    required this.title,
+    required this.timeframe,
+    required this.summary,
+    required this.details,
+    this.subSteps = const <ActionSubStep>[],
+    this.links = const <RolePortal>[],
+    this.templates = const <ActionCopyTemplate>[],
+  });
+
+  final String id;
+  final ActionPhase phase;
+  final String title;
+  final String timeframe;
+  final String summary;
+  final List<String> details;
+  final List<ActionSubStep> subSteps;
+  final List<RolePortal> links;
+  final List<ActionCopyTemplate> templates;
+
+  /// Leaf completion IDs persisted in `UserState.completedActionIds` (`"ac"`).
+  Iterable<String> get leafIds =>
+      subSteps.isEmpty ? <String>[id] : subSteps.map((s) => s.id);
 }
 
 Map<String, Object?> _toStringKeyMap(Map<dynamic, dynamic> raw) =>

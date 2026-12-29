@@ -4,6 +4,7 @@
 library;
 
 import 'models.dart';
+import 'seed_open_and_plan.dart';
 
 /// Immutable bundled dataset covering 16 concrete roles, 8 tracks, 10 hubs,
 /// search resources, resume templates, and hiring-wave milestones.
@@ -71,8 +72,20 @@ class SeedCatalog {
         },
       };
 
-  /// All 16 seeded roles across the 8 physics bachelor career tracks.
-  List<RoleEntry> get roles => _seededRoles;
+  /// All 25 seeded roles (16 sample track archetypes + 9 verified open 2027 listings).
+  List<RoleEntry> get roles => _allSeededRoles;
+
+  /// Original 16 track-archetype sample roles.
+  List<RoleEntry> get sampleRoles => _seededRoles;
+
+  /// Nine verified currently open 2027 BS-physics-eligible listings.
+  List<RoleEntry> get openListings => open2027Roles;
+
+  /// Ten curated West Coast and BS-physics target employers to watch.
+  List<TargetEmployer> get targetEmployers => targetEmployersWatchlist;
+
+  /// Fourteen checkable Winter Break and Spring 2027 Action Plan items.
+  List<ActionPlanItem> get actionPlanItems => physicsActionPlanItems;
 
   /// Four generic resume bullet templates grounded in lab automation,
   /// nonlinear modeling, technical communication, and club leadership.
@@ -90,6 +103,11 @@ class SeedCatalog {
   /// Monthly schedule spanning December 2026 through June 2027.
   List<HiringWaveMilestone> get hiringMilestones => _hiringMilestones;
 }
+
+const List<RoleEntry> _allSeededRoles = <RoleEntry>[
+  ..._seededRoles,
+  ...open2027Roles,
+];
 
 const List<RoleEntry> _seededRoles = <RoleEntry>[
   // Track 1: Hardware Test, Instrumentation, and Lab Automation

@@ -101,6 +101,21 @@ class AppController extends ChangeNotifier {
   /// Whether the first-card statement-chip tap hint was dismissed.
   bool get tapHintDismissed => _tapHintDismissed;
 
+  /// Whether mutations to local state are currently allowed.
+  bool get canEditActive => _canMutateLocal();
+
+  /// Validates that [rawUrl] is a safe `http://` or `https://` URL without
+  /// unencoded parentheses.
+  static bool isValidPortalUrl(String rawUrl) {
+    final trimmed = rawUrl.trim();
+    if (trimmed.isEmpty) return false;
+    if (trimmed.contains('(') || trimmed.contains(')')) return false;
+    final uri = Uri.tryParse(trimmed);
+    return uri != null &&
+        (uri.scheme == 'http' || uri.scheme == 'https') &&
+        uri.host.isNotEmpty;
+  }
+
   /// Whether a previous verdict change can be undone.
   bool get canUndo => !isViewingSnapshot && _lastUndo != null;
 
@@ -342,6 +357,84 @@ class AppController extends ChangeNotifier {
   String resumeTextFor(ResumeTemplate template) =>
       activeState.resumeEdits[template.id] ?? template.defaultBullet;
 
+  /// Returns whether all leaf IDs of [item] are checked off in [activeState].
+  bool isActionItemCompleted(ActionPlanItem item) {
+    final leaves = item.leafIds;
+    return leaves.isNotEmpty &&
+        leaves.every(activeState.completedActionIds.contains);
+  }
+
+  /// Returns whether [subStepId] is checked off in [activeState].
+  bool isActionSubStepCompleted(String subStepId) =>
+      activeState.completedActionIds.contains(subStepId);
+
+  /// Returns the count of completed sub-steps for [item] in [activeState].
+  int completedSubStepCount(ActionPlanItem item) => item.subSteps
+      .where((step) => activeState.completedActionIds.contains(step.id))
+      .length;
+
+  /// Count of top-level Action Plan items completed in [activeState].
+  int get completedActionCount =>
+      _catalog.actionPlanItems.where(isActionItemCompleted).length;
+
+  /// Returns the stored private note for [itemId] in [activeState].
+  String actionNoteFor(String itemId) => activeState.actionNotes[itemId] ?? '';
+
+  /// Toggles all leaf IDs of [itemId] on or off.
+  ///
+  /// Incomplete items (unchecked or partial) transition to fully checked;
+  /// fully checked items transition to unchecked.
+  Future<void> toggleActionItem(String itemId) async {
+    if (!_canMutateLocal()) return;
+    final item = _findActionItem(itemId);
+    if (item == null) return;
+    final nextIds = Set<String>.from(_localState.completedActionIds);
+    if (isActionItemCompleted(item)) {
+      nextIds.removeAll(item.leafIds);
+    } else {
+      nextIds.addAll(item.leafIds);
+    }
+    await _persistLocalState(_localState.copyWith(completedActionIds: nextIds));
+  }
+
+  /// Toggles a single sub-step leaf ID inside [itemId].
+  Future<void> toggleActionSubStep(String itemId, String subStepId) async {
+    if (!_canMutateLocal()) return;
+    final item = _findActionItem(itemId);
+    if (item == null) return;
+    final belongs = item.subSteps.any((step) => step.id == subStepId);
+    if (!belongs) return;
+    final nextIds = Set<String>.from(_localState.completedActionIds);
+    if (!nextIds.remove(subStepId)) {
+      nextIds.add(subStepId);
+    }
+    await _persistLocalState(_localState.copyWith(completedActionIds: nextIds));
+  }
+
+  /// Updates the local private note attached to Action Plan [itemId].
+  Future<void> setActionNote(String itemId, String note) async {
+    if (!_canMutateLocal()) return;
+    if (_findActionItem(itemId) == null) return;
+    final clamped = clampActionNote(note);
+    final normalized = clamped.trim().isEmpty ? '' : clamped;
+    final existing = _localState.actionNotes[itemId] ?? '';
+    if (existing == normalized) return;
+    final nextNotes = Map<String, String>.from(_localState.actionNotes);
+    if (normalized.isEmpty) {
+      nextNotes.remove(itemId);
+    } else {
+      nextNotes[itemId] = normalized;
+    }
+    await _persistLocalState(_localState.copyWith(actionNotes: nextNotes));
+  }
+
+  ActionPlanItem? _findActionItem(String itemId) {
+    for (final item in _catalog.actionPlanItems) {
+      if (item.id == itemId) return item;
+    }
+    return null;
+  }
+
   /// Encodes the active state into a `#s=` URL fragment or JSON overflow.
   EncodeResult encodeCurrentSnapshot({bool includeResumeEdits = false}) =>
       _codec.encodeSnapshot(
@@ -402,7 +495,19 @@ class AppController extends ChangeNotifier {
     final mergedEdits = snapshot.resumeEdits.isEmpty
         ? _localState.resumeEdits
         : snapshot.resumeEdits;
-    await _persistLocalState(snapshot.copyWith(resumeEdits: mergedEdits));
+    final mergedActions = snapshot.completedActionIds.isEmpty
+        ? _localState.completedActionIds
+        : snapshot.completedActionIds;
+    final mergedActionNotes = snapshot.actionNotes.isEmpty
+        ? _localState.actionNotes
+        : snapshot.actionNotes;
+    await _persistLocalState(
+      snapshot.copyWith(
+        resumeEdits: mergedEdits,
+        completedActionIds: mergedActions,
+        actionNotes: mergedActionNotes,
+      ),
+    );
     _selectFirstUnratedIndex();
     notifyListeners();
   }
@@ -513,7 +618,24 @@ class AppController extends ChangeNotifier {
         );
       }
     }
+
+    _appendActionPlanProgress(buffer);
     return buffer.toString().trimRight();
+  }
+
+  void _appendActionPlanProgress(StringBuffer buffer) {
+    final completed = completedActionCount;
+    if (completed == 0) return;
+    final total = _catalog.actionPlanItems.length;
+    buffer
+      ..writeln()
+      ..writeln('## Action Plan Progress')
+      ..writeln('Completed $completed of $total items.');
+    for (final item in _catalog.actionPlanItems) {
+      if (isActionItemCompleted(item)) {
+        buffer.writeln('- ${item.title}');
+      }
+    }
   }
 
   Future<void> _loadInitialStorage() async {

@@ -33,9 +33,11 @@ void main() {
       );
       expect(state.customRoles.length, 1);
       expect(state.resumeEdits['hardware-test'], isNotEmpty);
+      expect(state.completedActionIds, isEmpty);
+      expect(state.actionNotes, isEmpty);
     });
 
-    test('round-trips 16 rated roles under 2,000 characters and omits resumeEdits by default', () {
+    test('round-trips 25 rated roles plus completed actions under 2,000 characters and omits private notes by default', () {
       const catalog = SeedCatalog();
       final reactions = <String, RoleReaction>{
         for (final role in catalog.roles)
@@ -47,10 +49,17 @@ void main() {
             note: 'Interesting role',
           ),
       };
+      final allActionLeaves = <String>{
+        for (final item in catalog.actionPlanItems) ...item.leafIds,
+      };
       final state = UserState(
         reactions: reactions,
         resumeEdits: const <String, String>{
           'hardware-test': 'Private local resume draft',
+        },
+        completedActionIds: allActionLeaves,
+        actionNotes: const <String, String>{
+          'p1-suli': 'Private professor contact note',
         },
         updatedAtUtc: DateTime.utc(2026, 11, 28, 12),
       );
@@ -64,9 +73,45 @@ void main() {
       final decoded = codec.decodeSnapshot(fragment);
       expect(decoded, isA<DecodeOk<UserState>>());
       final roundTripped = (decoded as DecodeOk<UserState>).value;
-      expect(roundTripped.reactions.length, 16);
+      expect(roundTripped.reactions.length, 25);
       expect(roundTripped.resumeEdits, isEmpty);
+      expect(roundTripped.completedActionIds, equals(allActionLeaves));
+      expect(roundTripped.actionNotes, isEmpty);
     });
+
+    test(
+      'enforces action ID length/count caps and omits empty ac/an wire keys',
+      () {
+        final emptyJson = UserState.empty().toJson();
+        expect(emptyJson.containsKey('ac'), isFalse);
+        expect(emptyJson.containsKey('an'), isFalse);
+
+        final decoded = codec.decodeJson(
+          jsonEncode(<String, Object?>{
+            'sv': 1,
+            'rx': <String, Object?>{},
+            'ac': <Object?>[
+              'p1-suli-1',
+              '',
+              'a' * 65,
+              ...List<String>.generate(210, (i) => 'leaf-$i'),
+            ],
+            'an': <String, Object?>{
+              'p1-suli': 'x' * 600,
+              '': 'ignored',
+              'k' * 65: 'ignored',
+              'p1-alerts': '   ',
+            },
+            'ts': '2026-12-29T00:00:00Z',
+          }),
+        );
+        expect(decoded, isA<DecodeOk<UserState>>());
+        final parsed = (decoded as DecodeOk<UserState>).value;
+        expect(parsed.completedActionIds.length, kMaxCompletedActionIds);
+        expect(parsed.actionNotes.keys, equals(<String>['p1-suli']));
+        expect(parsed.actionNotes['p1-suli']!.length, kMaxActionNoteChars);
+      },
+    );
 
     test('includes resumeEdits when opted in for encodeJson', () {
       final state = UserState(

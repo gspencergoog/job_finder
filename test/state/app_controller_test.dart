@@ -253,5 +253,69 @@ void main() {
       final addedSecond = await controller.confirmBundleImport();
       expect(addedSecond, 0);
     });
+
+    test('supports leaf-only Action Plan toggles, private notes, read-only guards, snapshot preservation, and summary progress', () async {
+      final store = InMemoryStateStore();
+      final urlAdapter = InMemoryUrlFragmentAdapter();
+      final controller = AppController(
+        store: store,
+        urlFragmentAdapter: urlAdapter,
+      );
+      addTearDown(() async {
+        controller.dispose();
+        await urlAdapter.dispose();
+      });
+
+      await controller.initialize();
+      final item = controller.catalog.actionPlanItems.first;
+      expect(controller.completedActionCount, 0);
+      expect(
+        controller.buildMarkdownSummary(),
+        isNot(contains('Action Plan Progress')),
+      );
+
+      // Partial -> Checked -> Unchecked transitions.
+      await controller.toggleActionSubStep(item.id, item.subSteps.first.id);
+      expect(controller.completedSubStepCount(item), 1);
+      expect(controller.isActionItemCompleted(item), isFalse);
+      expect(controller.canUndo, isFalse);
+
+      await controller.toggleActionItem(item.id);
+      expect(controller.isActionItemCompleted(item), isTrue);
+      expect(controller.completedActionCount, 1);
+      expect(
+        controller.buildMarkdownSummary(),
+        contains('Completed 1 of 14 items.'),
+      );
+
+      // Private note clamping, unknown-ID rejection, and unchanged short-circuit.
+      final savesBeforeUnknown = store.saveCount;
+      await controller.setActionNote('unknown-item-id', 'Ignored');
+      expect(store.saveCount, savesBeforeUnknown);
+
+      await controller.setActionNote(item.id, 'Note for advisor');
+      expect(controller.actionNoteFor(item.id), 'Note for advisor');
+      final savesAfterNote = store.saveCount;
+      await controller.setActionNote(item.id, 'Note for advisor');
+      expect(store.saveCount, savesAfterNote);
+
+      // Importing an older snapshot without ac/an preserves local action progress & notes.
+      const codec = DefaultSnapshotCodec();
+      final olderSnapshot = UserState(
+        reactions: const <String, RoleReaction>{
+          'tektronix-hardware-test': RoleReaction(
+            verdict: ReactionVerdict.wouldTry,
+          ),
+        },
+      );
+      controller.inspectPastedJson(codec.encodeJson(olderSnapshot));
+      expect(controller.canEditActive, isFalse);
+      await controller.toggleActionItem(item.id);
+      expect(controller.localState.completedActionIds, isNotEmpty);
+
+      await controller.importViewedSnapshotIntoLocal();
+      expect(controller.isActionItemCompleted(item), isTrue);
+      expect(controller.actionNoteFor(item.id), 'Note for advisor');
+    });
   });
 }
