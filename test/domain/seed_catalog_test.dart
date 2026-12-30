@@ -9,12 +9,32 @@ void main() {
   const catalog = SeedCatalog();
 
   group('SeedCatalog structural integrity & anonymity', () {
-    test('seeds 16 sample roles plus 9 verified open 2027 listings covering all 8 tracks', () {
+    test('seeds 16 sample roles plus 12 verified open 2027 listings across 3 categories and all 8 tracks', () {
       expect(catalog.sampleRoles.length, 16);
-      expect(catalog.openListings.length, 9);
-      expect(catalog.roles.length, 25);
+      expect(catalog.openListings.length, 12);
+      expect(
+        catalog.openListings
+            .where((r) => r.listingCategory == ListingCategory.salariedPhysics)
+            .length,
+        5,
+      );
+      expect(
+        catalog.openListings
+            .where((r) => r.listingCategory == ListingCategory.summerBridge)
+            .length,
+        3,
+      );
+      expect(
+        catalog.openListings
+            .where(
+              (r) => r.listingCategory == ListingCategory.hourlyOrEngineering,
+            )
+            .length,
+        4,
+      );
+      expect(catalog.roles.length, 28);
       final ids = catalog.roles.map((r) => r.id).toSet();
-      expect(ids.length, 25);
+      expect(ids.length, 28);
 
       final slugPattern = RegExp(r'^[a-z0-9]+(?:-[a-z0-9]+)*$');
       for (final role in catalog.roles) {
@@ -54,8 +74,8 @@ void main() {
       }
     });
 
-    test('seeds 10 target employers and 14 PII-free Action Plan items across all 4 phases', () {
-      expect(catalog.targetEmployers.length, 10);
+    test('seeds 12 target employers and 14 PII-free Action Plan items across all 4 phases', () {
+      expect(catalog.targetEmployers.length, 12);
       for (final employer in catalog.targetEmployers) {
         final uri = Uri.tryParse(employer.boardUrl);
         expect(uri, isNotNull, reason: employer.boardUrl);

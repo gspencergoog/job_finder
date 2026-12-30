@@ -12,7 +12,7 @@ void main() {
       final profile = decoder.evaluate(catalog.roles, UserState.empty());
 
       expect(profile.ratedCount, 0);
-      expect(profile.totalCount, 25);
+      expect(profile.totalCount, 28);
       expect(profile.hasClearPattern, isFalse);
       for (final axis in PreferenceAxis.values) {
         expect(profile.axisScores[axis], closeTo(0.5, 1e-6));

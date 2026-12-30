@@ -329,7 +329,7 @@ void main() {
           expect(find.text('Completed 0 of 14 items'), findsOneWidget);
 
           await tester.tap(
-            find.byKey(const ValueKey<String>('action-checkbox-p1-suli')),
+            find.byKey(const ValueKey<String>('action-checkbox-p1-lbnl-atlas')),
           );
           await tester.pumpAndSettle();
           expect(find.text('Completed 1 of 14 items'), findsOneWidget);

@@ -83,24 +83,24 @@ void main() {
         await tester.pumpAndSettle();
 
         final parentBoxFinder = find.byKey(
-          const ValueKey<String>('action-checkbox-p1-suli'),
+          const ValueKey<String>('action-checkbox-p1-lbnl-atlas'),
         );
         expect(tester.widget<Checkbox>(parentBoxFinder).value, isFalse);
 
-        // Expand p1-suli and check 1 sub-step -> Partial (null).
+        // Expand p1-lbnl-atlas and check 1 sub-step -> Partial (null).
         await tester.tap(
-          find.byKey(const ValueKey<String>('action-expand-p1-suli')),
+          find.byKey(const ValueKey<String>('action-expand-p1-lbnl-atlas')),
         );
         await tester.pumpAndSettle();
 
         final subStepFinder = find.byKey(
-          const ValueKey<String>('action-substep-p1-suli-1'),
+          const ValueKey<String>('action-substep-p1-lbnl-atlas-1'),
         );
         await tester.ensureVisible(subStepFinder);
         await tester.tap(subStepFinder);
         await tester.pumpAndSettle();
         expect(tester.widget<Checkbox>(parentBoxFinder).value, isNull);
-        expect(find.text('1/4'), findsOneWidget);
+        expect(find.text('1/3'), findsOneWidget);
 
         // Tapping Partial parent checkbox advances to Checked (true), not Unchecked.
         await tester.ensureVisible(parentBoxFinder);
@@ -120,23 +120,29 @@ void main() {
         await tester.tap(copyBtn);
         await tester.pumpAndSettle();
         expect(copied, hasLength(1));
-        expect(copied.first, contains('DOE SULI'));
+        expect(copied.first, contains('LBNL'));
 
-        final linkChip = find.text('DOE SULI Portal');
+        final linkChip = find.text('LBNL Job #7774');
         await tester.ensureVisible(linkChip);
         await tester.tap(linkChip);
         await tester.pumpAndSettle();
         expect(launched, hasLength(1));
-        expect(launched.first.toString(), 'https://science.osti.gov/wdts/suli');
+        expect(
+          launched.first.toString(),
+          'https://jobs.lbl.gov/jobs/scientific-engineering-associate-7774',
+        );
 
         // Enter private note and verify persistence.
         final noteFinder = find.byKey(
-          const ValueKey<String>('action-note-p1-suli'),
+          const ValueKey<String>('action-note-p1-lbnl-atlas'),
         );
         await tester.ensureVisible(noteFinder);
         await tester.enterText(noteFinder, 'Asked advisor on Dec 29');
         await tester.pumpAndSettle();
-        expect(controller.actionNoteFor('p1-suli'), 'Asked advisor on Dec 29');
+        expect(
+          controller.actionNoteFor('p1-lbnl-atlas'),
+          'Asked advisor on Dec 29',
+        );
       },
     );
 
@@ -166,12 +172,12 @@ void main() {
 
         expect(find.textContaining('Read-only mode'), findsOneWidget);
         final parentBox = tester.widget<Checkbox>(
-          find.byKey(const ValueKey<String>('action-checkbox-p1-suli')),
+          find.byKey(const ValueKey<String>('action-checkbox-p1-lbnl-atlas')),
         );
         expect(parentBox.onChanged, isNull);
 
         await tester.tap(
-          find.byKey(const ValueKey<String>('action-expand-p1-suli')),
+          find.byKey(const ValueKey<String>('action-expand-p1-lbnl-atlas')),
         );
         await tester.pumpAndSettle();
 

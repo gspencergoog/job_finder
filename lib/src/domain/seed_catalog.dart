@@ -72,16 +72,17 @@ class SeedCatalog {
         },
       };
 
-  /// All 25 seeded roles (16 sample track archetypes + 9 verified open 2027 listings).
+  /// All 28 seeded roles (16 sample archetypes + 12 verified open 2027 listings).
   List<RoleEntry> get roles => _allSeededRoles;
 
   /// Original 16 track-archetype sample roles.
   List<RoleEntry> get sampleRoles => _seededRoles;
 
-  /// Nine verified currently open 2027 BS-physics-eligible listings.
+  /// Twelve verified currently open 2027 listings grouped by salaried physics,
+  /// summer research bridges, and hourly/engineering options.
   List<RoleEntry> get openListings => open2027Roles;
 
-  /// Ten curated West Coast and BS-physics target employers to watch.
+  /// Twelve curated West Coast and BS-physics target employers to watch.
   List<TargetEmployer> get targetEmployers => targetEmployersWatchlist;
 
   /// Fourteen checkable Winter Break and Spring 2027 Action Plan items.
@@ -1269,6 +1270,18 @@ const List<SearchResource> _searchResources = <SearchResource>[
     subtitle:
         'Live microelectronics, chip fab, metrology, and equipment openings.',
     url: 'https://nnme.org/chippath/',
+    category: 'Niche Job Boards',
+  ),
+  SearchResource(
+    title: 'AcademicJobsOnline (National Lab & University Physics)',
+    subtitle: 'Salaried Scientific Engineering Associate and Post-Bacc postings at LBNL, UC labs, and universities.',
+    url: 'https://academicjobsonline.org/',
+    category: 'Niche Job Boards',
+  ),
+  SearchResource(
+    title: 'CalCareers (CA Junior Health Physicist)',
+    subtitle: 'Continuous civil-service exam and salaried radiation safety roles for BS Physics grads.',
+    url: 'https://calcareers.ca.gov/',
     category: 'Niche Job Boards',
   ),
   SearchResource(

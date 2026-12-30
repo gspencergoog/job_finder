@@ -37,7 +37,7 @@ void main() {
       expect(state.actionNotes, isEmpty);
     });
 
-    test('round-trips 25 rated roles plus completed actions under 2,000 characters and omits private notes by default', () {
+    test('round-trips 28 rated roles plus completed actions under 2,000 characters and omits private notes by default', () {
       const catalog = SeedCatalog();
       final reactions = <String, RoleReaction>{
         for (final role in catalog.roles)
@@ -59,7 +59,7 @@ void main() {
         },
         completedActionIds: allActionLeaves,
         actionNotes: const <String, String>{
-          'p1-suli': 'Private professor contact note',
+          'p1-lbnl-atlas': 'Private professor contact note',
         },
         updatedAtUtc: DateTime.utc(2026, 11, 28, 12),
       );
@@ -73,7 +73,7 @@ void main() {
       final decoded = codec.decodeSnapshot(fragment);
       expect(decoded, isA<DecodeOk<UserState>>());
       final roundTripped = (decoded as DecodeOk<UserState>).value;
-      expect(roundTripped.reactions.length, 25);
+      expect(roundTripped.reactions.length, 28);
       expect(roundTripped.resumeEdits, isEmpty);
       expect(roundTripped.completedActionIds, equals(allActionLeaves));
       expect(roundTripped.actionNotes, isEmpty);

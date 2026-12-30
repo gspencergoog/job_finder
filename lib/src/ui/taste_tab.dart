@@ -12,7 +12,9 @@ enum _TasteSubView { deck, tracks }
 
 enum _TrackFilter {
   all('All'),
-  openNow('Open Now'),
+  salariedPhysics('Salaried Physics'),
+  openNow('All Open Now'),
+  hourlyEngineering('Hourly / Eng'),
   westCoast('West Coast'),
   commercialOnly('Commercial Only'),
   unrated('Unrated');
@@ -331,7 +333,6 @@ class _RoleHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final sentiment = ChipSentimentColors.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -339,17 +340,7 @@ class _RoleHeader extends StatelessWidget {
           spacing: 8,
           runSpacing: 6,
           children: <Widget>[
-            _InfoPill(
-              label: role.isOpenListing
-                  ? 'Open Now · Apply'
-                  : (role.isCustom ? 'Custom Role' : 'Sample Role · Watch'),
-              background: role.isOpenListing
-                  ? sentiment.likedBackground
-                  : scheme.surfaceContainerHighest,
-              foreground: role.isOpenListing
-                  ? sentiment.likedForeground
-                  : scheme.onSurfaceVariant,
-            ),
+            _ListingCategoryPill(role: role),
             _InfoPill(
               label: role.track.displayName,
               background: scheme.secondaryContainer,
@@ -567,6 +558,48 @@ class _RoleFactItem extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ListingCategoryPill extends StatelessWidget {
+  const _ListingCategoryPill({required this.role});
+
+  final RoleEntry role;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final sentiment = ChipSentimentColors.of(context);
+    if (role.isCustom && !role.isOpenListing) {
+      return _InfoPill(
+        label: 'Custom Role',
+        background: scheme.surfaceContainerHighest,
+        foreground: scheme.onSurfaceVariant,
+      );
+    }
+    final (bg, fg) = switch (role.listingCategory) {
+      ListingCategory.salariedPhysics => (
+        sentiment.likedBackground,
+        sentiment.likedForeground,
+      ),
+      ListingCategory.summerBridge => (
+        scheme.tertiaryContainer,
+        scheme.onTertiaryContainer,
+      ),
+      ListingCategory.hourlyOrEngineering => (
+        sentiment.maybeBackground,
+        sentiment.maybeForeground,
+      ),
+      ListingCategory.sample => (
+        scheme.surfaceContainerHighest,
+        scheme.onSurfaceVariant,
+      ),
+    };
+    return _InfoPill(
+      label: role.listingCategory.badgeLabel,
+      background: bg,
+      foreground: fg,
     );
   }
 }
@@ -1053,7 +1086,13 @@ class _TrackExplorerViewState extends State<TrackExplorerView> {
   bool _matchesFilter(RoleEntry role) {
     return switch (_filter) {
       _TrackFilter.all => true,
+      _TrackFilter.salariedPhysics =>
+        role.isOpenListing &&
+            role.listingCategory == ListingCategory.salariedPhysics,
       _TrackFilter.openNow => role.isOpenListing,
+      _TrackFilter.hourlyEngineering =>
+        role.isOpenListing &&
+            role.listingCategory == ListingCategory.hourlyOrEngineering,
       _TrackFilter.westCoast => role.isWestCoast,
       _TrackFilter.commercialOnly => !role.isDefenseOrClearance,
       _TrackFilter.unrated =>
@@ -1065,34 +1104,9 @@ class _TrackExplorerViewState extends State<TrackExplorerView> {
   @override
   Widget build(BuildContext context) {
     final allRoles = widget.controller.allRoles;
-    final trackWidgets = <Widget>[];
-
-    for (final track in CareerTrackId.values) {
-      final trackRoles = allRoles.where((r) => r.track == track).toList();
-      final filtered = trackRoles.where(_matchesFilter).toList();
-      if (filtered.isEmpty) continue;
-      final ratedInTrack = trackRoles
-          .where(
-            (r) =>
-                widget.controller.reactionFor(r.id).verdict !=
-                ReactionVerdict.unrated,
-          )
-          .length;
-      trackWidgets.add(
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: _TrackGroupCard(
-            track: track,
-            roles: filtered,
-            ratedCount: ratedInTrack,
-            totalInTrack: trackRoles.length,
-            verdictFor: (roleId) =>
-                widget.controller.reactionFor(roleId).verdict,
-            onSelectRole: widget.onSelectRole,
-          ),
-        ),
-      );
-    }
+    final trackWidgets = _filter == _TrackFilter.openNow
+        ? _buildOpenCategoryCards(allRoles)
+        : _buildTrackCards(allRoles);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -1131,22 +1145,99 @@ class _TrackExplorerViewState extends State<TrackExplorerView> {
       ),
     );
   }
+
+  List<Widget> _buildTrackCards(List<RoleEntry> allRoles) {
+    final cards = <Widget>[];
+    for (final track in CareerTrackId.values) {
+      final trackRoles = allRoles.where((r) => r.track == track).toList();
+      final filtered = trackRoles.where(_matchesFilter).toList();
+      if (filtered.isEmpty) continue;
+      final ratedInTrack = trackRoles
+          .where(
+            (r) =>
+                widget.controller.reactionFor(r.id).verdict !=
+                ReactionVerdict.unrated,
+          )
+          .length;
+      cards.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _TrackGroupCard(
+            heading: track.displayName,
+            roles: filtered,
+            ratedCount: ratedInTrack,
+            totalInGroup: trackRoles.length,
+            verdictFor: (roleId) =>
+                widget.controller.reactionFor(roleId).verdict,
+            onSelectRole: widget.onSelectRole,
+          ),
+        ),
+      );
+    }
+    return cards;
+  }
+
+  List<Widget> _buildOpenCategoryCards(List<RoleEntry> allRoles) {
+    const groups = <(ListingCategory, String)>[
+      (
+        ListingCategory.salariedPhysics,
+        'Salaried Full-Time Physics-Major Roles',
+      ),
+      (
+        ListingCategory.summerBridge,
+        'Optional Summer 2027 Research Bridges (Stipends)',
+      ),
+      (
+        ListingCategory.hourlyOrEngineering,
+        'Hourly & Aerospace Engineering Options',
+      ),
+    ];
+    final cards = <Widget>[];
+    for (final (category, heading) in groups) {
+      final roles = allRoles
+          .where((r) => r.isOpenListing && r.listingCategory == category)
+          .toList();
+      if (roles.isEmpty) continue;
+      final rated = roles
+          .where(
+            (r) =>
+                widget.controller.reactionFor(r.id).verdict !=
+                ReactionVerdict.unrated,
+          )
+          .length;
+      cards.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: _TrackGroupCard(
+            heading: heading,
+            roles: roles,
+            ratedCount: rated,
+            totalInGroup: roles.length,
+            verdictFor: (roleId) =>
+                widget.controller.reactionFor(roleId).verdict,
+            onSelectRole: widget.onSelectRole,
+          ),
+        ),
+      );
+    }
+    return cards;
+  }
 }
 
 class _TrackGroupCard extends StatelessWidget {
   const _TrackGroupCard({
-    required this.track,
+    required this.heading,
     required this.roles,
     required this.ratedCount,
-    required this.totalInTrack,
+    required this.totalInGroup,
     required this.verdictFor,
     required this.onSelectRole,
   });
 
-  final CareerTrackId track;
+  final String heading;
   final List<RoleEntry> roles;
   final int ratedCount;
-  final int totalInTrack;
+  final int totalInGroup;
   final ReactionVerdict Function(String roleId) verdictFor;
   final ValueChanged<String> onSelectRole;
 
@@ -1166,7 +1257,7 @@ class _TrackGroupCard extends StatelessWidget {
                 children: <Widget>[
                   Expanded(
                     child: Text(
-                      track.displayName,
+                      heading,
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -1174,7 +1265,7 @@ class _TrackGroupCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    '$ratedCount/$totalInTrack rated',
+                    '$ratedCount/$totalInGroup rated',
                     style: theme.textTheme.labelMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -1186,11 +1277,7 @@ class _TrackGroupCard extends StatelessWidget {
             for (final role in roles)
               ListTile(
                 title: Text(role.title),
-                subtitle: Text(
-                  role.salaryRange.isEmpty
-                      ? '${role.company} · ${role.location}'
-                      : '${role.company} · ${role.location} · ${role.salaryRange}',
-                ),
+                subtitle: Text(_trackRoleSubtitle(role)),
                 trailing: _VerdictBadge(verdict: verdictFor(role.id)),
                 onTap: () => onSelectRole(role.id),
               ),
@@ -1199,4 +1286,14 @@ class _TrackGroupCard extends StatelessWidget {
       ),
     );
   }
+}
+
+String _trackRoleSubtitle(RoleEntry role) {
+  final parts = <String>[
+    if (role.isOpenListing) role.listingCategory.badgeLabel,
+    role.company,
+    role.location,
+    if (role.salaryRange.isNotEmpty) role.salaryRange,
+  ];
+  return parts.join(' · ');
 }

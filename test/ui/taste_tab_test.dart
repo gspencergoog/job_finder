@@ -43,8 +43,8 @@ void main() {
     await tester.pumpWidget(_wrap(controller));
     await tester.pumpAndSettle();
 
-    expect(find.text('0 of 25 rated'), findsOneWidget);
-    expect(find.text('Role 1 of 25'), findsOneWidget);
+    expect(find.text('0 of 28 rated'), findsOneWidget);
+    expect(find.text('Role 1 of 28'), findsOneWidget);
     expect(find.text('Sample Role · Watch'), findsOneWidget);
     expect(
       find.text('Tap any bullet: + sounds good, - no thanks'),
@@ -154,7 +154,7 @@ void main() {
         controller.reactionFor(firstRole.id).verdict,
         ReactionVerdict.maybe,
       );
-      expect(find.text('Role 1 of 25'), findsOneWidget);
+      expect(find.text('Role 1 of 28'), findsOneWidget);
       expect(find.text(RejectionReason.hoursIntensity.label), findsOneWidget);
 
       final hoursChip = find.widgetWithText(
@@ -218,14 +218,14 @@ void main() {
     await tester.tap(nextButton);
     await tester.pumpAndSettle();
     expect(controller.currentDeckIndex, 1);
-    expect(find.text('Role 2 of 25'), findsOneWidget);
+    expect(find.text('Role 2 of 28'), findsOneWidget);
 
     final previousButton = find.text('Previous');
     await tester.ensureVisible(previousButton);
     await tester.tap(previousButton);
     await tester.pumpAndSettle();
     expect(controller.currentDeckIndex, 0);
-    expect(find.text('Role 1 of 25'), findsOneWidget);
+    expect(find.text('Role 1 of 28'), findsOneWidget);
   });
 
   testWidgets('Track Explorer filters roles and jumps back to Deck on tap', (
@@ -247,19 +247,29 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.widgetWithText(ChoiceChip, 'All'), findsOneWidget);
-    expect(find.widgetWithText(ChoiceChip, 'Open Now'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'Salaried Physics'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'All Open Now'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'Hourly / Eng'), findsOneWidget);
     expect(find.widgetWithText(ChoiceChip, 'West Coast'), findsOneWidget);
     expect(find.widgetWithText(ChoiceChip, 'Commercial Only'), findsOneWidget);
     expect(find.widgetWithText(ChoiceChip, 'Unrated'), findsOneWidget);
     expect(find.text('New Graduate Test Engineer'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Open Now'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Salaried Physics'));
     await tester.pumpAndSettle();
     expect(
-      find.text('DOE SULI Summer 2027 Laboratory Internship'),
+      find.text('Scientific Engineering Associate (Physics Division, ATLAS)'),
       findsOneWidget,
     );
-    expect(find.text('Hardware Test or Calibration Engineer'), findsNothing);
+    expect(
+      find.text('Semiconductor Field Service Engineer (New College Grad)'),
+      findsNothing,
+    );
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'All Open Now'));
+    await tester.pumpAndSettle();
+    expect(find.text('Salaried Full-Time Physics-Major Roles'), findsOneWidget);
+    expect(find.text('Hourly & Aerospace Engineering Options'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'Commercial Only'));
     await tester.pumpAndSettle();
@@ -275,7 +285,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(controller.currentDeckIndex, 1);
-    expect(find.text('Role 2 of 25'), findsOneWidget);
+    expect(find.text('Role 2 of 28'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

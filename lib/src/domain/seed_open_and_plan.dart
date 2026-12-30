@@ -1,135 +1,148 @@
-/// Verified open 2027 physics listings, target employer watchlist, and the
-/// 14-item Winter Break and Spring 2027 Action Plan.
+/// Verified open 2027 physics listings (separated into Salaried Physics,
+/// Summer Research Bridges, and Hourly / Engineering), target employer
+/// watchlist, and the 14-item Winter Break and Spring 2027 Action Plan.
 ///
 /// Pure Dart with zero personal or university identifiers.
 library;
 
 import 'models.dart';
 
-/// Nine verified currently open 2027 BS-physics-eligible listings spanning
-/// national labs, optics/photonics, semiconductors, hardware test, fusion,
-/// and commercial space on the West Coast and national research hubs.
+/// Twelve verified currently open 2027 listings ordered with full-time
+/// salaried BS-Physics roles first, followed by optional summer research
+/// bridges, and clearly separated hourly or aerospace-engineering postings.
 const List<RoleEntry> open2027Roles = <RoleEntry>[
+  // ===========================================================================
+  // Group 1: Salaried Full-Time Physics-Major Opportunities
+  // ===========================================================================
   RoleEntry(
-    id: 'open-doe-suli-2027',
+    id: 'open-lbnl-atlas-sea-2027',
     track: CareerTrackId.nationalLabs,
-    title: 'DOE SULI Summer 2027 Laboratory Internship',
-    company: 'DOE National Labs (LBNL / LLNL / SLAC / Sandia CA / PNNL)',
-    location: 'Berkeley, Livermore, Menlo Park, CA; Richland, WA',
+    title: 'Scientific Engineering Associate (Physics Division, ATLAS)',
+    company: 'Lawrence Berkeley National Laboratory (LBNL)',
+    location: 'Berkeley, CA',
     isWestCoast: true,
     isDefenseOrClearance: false,
     isOpenListing: true,
-    applyDeadline: 'Jan 6, 2027 (5 PM ET)',
-    salaryRange: r'$650/wk + housing & travel',
-    workSetting: 'On-site national laboratory',
-    typicalSchedule: '10-week full-time summer term',
-    hiringWindow: 'Open Now (Due Jan 6, 2027)',
+    listingCategory: ListingCategory.salariedPhysics,
+    applyDeadline: 'Priority Jan 11, 2027 (with refs)',
+    salaryRange: r'$87.6k–$92.4k/yr (salaried)',
+    workSetting: 'On-site experimental physics lab',
+    typicalSchedule: 'Full-time salaried (UC/LBNL benefits)',
+    hiringWindow: 'Open Now (Priority Jan 11)',
     keySkills: <String>[
-      'Experimental Physics',
-      'Python / Data Capture',
-      'Lab Instrumentation',
-      'Recent BS Eligible',
+      'BS Physics Required',
+      'Detector Electrical QC',
+      'Python DAQ',
+      'No Clearance Required',
     ],
     portals: <RolePortal>[
       RolePortal(
-        label: 'Apply via DOE SULI',
-        url: 'https://science.osti.gov/wdts/suli',
+        label: 'LBNL Job #7774',
+        url: 'https://jobs.lbl.gov/jobs/scientific-engineering-associate-7774',
       ),
-    ],
-    axisPositions: <PreferenceAxis, double>{
-      PreferenceAxis.hardwareVsCode: 0.30,
-      PreferenceAxis.researchVsProcess: 0.15,
-      PreferenceAxis.startupVsEnterprise: 0.85,
-      PreferenceAxis.labVsDesk: 0.20,
-      PreferenceAxis.commercialVsDefense: 0.30,
-    },
-    statements: <StatementItem>[
-      StatementItem(
-        id: 'o1-s1',
-        category: StatementCategory.typicalTuesday,
-        text: 'Run mentored experiments on lasers, accelerators, sensors, or detectors at a West Coast DOE lab.',
-        taggedAxes: <PreferenceAxis>[
-          PreferenceAxis.hardwareVsCode,
-          PreferenceAxis.researchVsProcess,
-        ],
+      RolePortal(
+        label: 'Apply via AcademicJobsOnline',
+        url: 'https://academicjobsonline.org/ajo/jobs/33690',
       ),
-      StatementItem(
-        id: 'o1-s2',
-        category: StatementCategory.typicalTuesday,
-        text: 'Analyze lab runs in Python and write a short research report and final poster with staff scientists.',
-        taggedAxes: <PreferenceAxis>[PreferenceAxis.researchVsProcess],
-      ),
-      StatementItem(
-        id: 'o1-s3',
-        category: StatementCategory.whyYouFit,
-        text: 'Explicitly open to graduating seniors and recent BS graduates within 2 years of graduation; select two top labs in one application.',
-        taggedAxes: <PreferenceAxis>[PreferenceAxis.startupVsEnterprise],
-      ),
-      StatementItem(
-        id: 'o1-s4',
-        category: StatementCategory.honestTradeoff,
-        text: 'Tight Jan 6 deadline (including two recommendation letters), and it is a 10-week bridge rather than a permanent offer.',
-        taggedAxes: <PreferenceAxis>[PreferenceAxis.researchVsProcess],
-      ),
-    ],
-  ),
-  RoleEntry(
-    id: 'open-nist-surf-2027',
-    track: CareerTrackId.nationalLabs,
-    title: 'NIST SURF Summer 2027 Research Fellowship',
-    company: 'National Institute of Standards and Technology (NIST)',
-    location: 'Boulder, CO or Gaithersburg, MD',
-    isWestCoast: false,
-    isDefenseOrClearance: false,
-    isOpenListing: true,
-    applyDeadline: 'Jan 26, 2027 (recs Jan 29)',
-    salaryRange: r'$6,390–$7,810 + housing/travel aid',
-    workSetting: 'On-site metrology & physics lab',
-    typicalSchedule: '9–11 week full-time summer fellowship',
-    hiringWindow: 'Open Now (Due Jan 26, 2027)',
-    keySkills: <String>[
-      'Precision Measurement',
-      'Lab Automation',
-      'Optics / Electronics',
-      'Graduating Senior Eligible',
-    ],
-    portals: <RolePortal>[
-      RolePortal(label: 'NIST SURF Program', url: 'https://www.nist.gov/surf'),
     ],
     axisPositions: <PreferenceAxis, double>{
       PreferenceAxis.hardwareVsCode: 0.25,
       PreferenceAxis.researchVsProcess: 0.20,
       PreferenceAxis.startupVsEnterprise: 0.85,
-      PreferenceAxis.labVsDesk: 0.20,
-      PreferenceAxis.commercialVsDefense: 0.15,
+      PreferenceAxis.labVsDesk: 0.15,
+      PreferenceAxis.commercialVsDefense: 0.05,
     },
     statements: <StatementItem>[
       StatementItem(
-        id: 'o2-s1',
+        id: 'o10-s1',
         category: StatementCategory.typicalTuesday,
-        text: 'Build and characterize precision measurement setups in atomic physics, quantum sensors, lasers, or RF electronics.',
+        text: 'Run electrical QC, burn-in, and thermal-cycling tests on silicon tracking detector modules for CERN LHC upgrades.',
         taggedAxes: <PreferenceAxis>[
           PreferenceAxis.hardwareVsCode,
           PreferenceAxis.labVsDesk,
         ],
       ),
       StatementItem(
-        id: 'o2-s2',
+        id: 'o10-s2',
         category: StatementCategory.typicalTuesday,
-        text: 'Collaborate with NIST physicists in Boulder or Gaithersburg and present at the end-of-summer symposium.',
+        text: 'Operate Python/C++ DAQ benches, carry out detector R&D, and present findings at physics group meetings.',
         taggedAxes: <PreferenceAxis>[PreferenceAxis.researchVsProcess],
       ),
       StatementItem(
-        id: 'o2-s3',
+        id: 'o10-s3',
         category: StatementCategory.whyYouFit,
-        text: 'Graduating Spring 2027 seniors are explicitly eligible; includes up to \$4,500 housing and \$500 travel assistance.',
+        text: 'Explicitly lists a BS in Physics, salaried pay in Berkeley, open science with no security clearance, and automated bench testing.',
         taggedAxes: <PreferenceAxis>[PreferenceAxis.commercialVsDefense],
       ),
       StatementItem(
-        id: 'o2-s4',
+        id: 'o10-s4',
         category: StatementCategory.honestTradeoff,
-        text: 'Located in Boulder or Maryland rather than CA/OR/WA; check the program start date against final exams.',
+        text: 'Priority review deadline is Jan 11, 2027 (with reference letters) and prefers applicants who highlight detector/lab instrumentation.',
         taggedAxes: <PreferenceAxis>[PreferenceAxis.startupVsEnterprise],
+      ),
+    ],
+  ),
+  RoleEntry(
+    id: 'open-lbnl-atap-sea-2027',
+    track: CareerTrackId.nationalLabs,
+    title: 'Scientific Engineering Associate (Accelerator & Applied Physics)',
+    company: 'Lawrence Berkeley National Laboratory (LBNL)',
+    location: 'Berkeley, CA',
+    isWestCoast: true,
+    isDefenseOrClearance: false,
+    isOpenListing: true,
+    listingCategory: ListingCategory.salariedPhysics,
+    applyDeadline: 'Rolling (Open Now)',
+    salaryRange: r'$86.4k–$108k/yr (salaried)',
+    workSetting: 'On-site accelerator physics lab',
+    typicalSchedule: 'Full-time salaried (UC/LBNL benefits)',
+    hiringWindow: 'Open Now (Full-Time)',
+    keySkills: <String>[
+      'BS Physics Listed',
+      'Hardware-in-the-Loop',
+      'Instrumentation & Controls',
+      'No Clearance Required',
+    ],
+    portals: <RolePortal>[
+      RolePortal(
+        label: 'Apply at LBNL (#7708)',
+        url: 'https://jobs.lbl.gov/jobs/scientific-engineering-associate-7708',
+      ),
+    ],
+    axisPositions: <PreferenceAxis, double>{
+      PreferenceAxis.hardwareVsCode: 0.35,
+      PreferenceAxis.researchVsProcess: 0.20,
+      PreferenceAxis.startupVsEnterprise: 0.85,
+      PreferenceAxis.labVsDesk: 0.25,
+      PreferenceAxis.commercialVsDefense: 0.05,
+    },
+    statements: <StatementItem>[
+      StatementItem(
+        id: 'o11-s1',
+        category: StatementCategory.typicalTuesday,
+        text: 'Work in the Berkeley Accelerator Controls & Instrumentation group building physics-guided hardware-in-the-loop control setups.',
+        taggedAxes: <PreferenceAxis>[
+          PreferenceAxis.hardwareVsCode,
+          PreferenceAxis.researchVsProcess,
+        ],
+      ),
+      StatementItem(
+        id: 'o11-s2',
+        category: StatementCategory.typicalTuesday,
+        text: 'Test real-time feedback and data acquisition platforms alongside accelerator physicists in an open-science national lab.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.labVsDesk],
+      ),
+      StatementItem(
+        id: 'o11-s3',
+        category: StatementCategory.whyYouFit,
+        text: 'Salaried full-time BS Physics role in Berkeley with zero security clearance and strong overlap with automated lab instrumentation.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.commercialVsDefense],
+      ),
+      StatementItem(
+        id: 'o11-s4',
+        category: StatementCategory.honestTradeoff,
+        text: 'Stretch role: prefers prior exposure to accelerator physics, digital signal processing, or physics-informed ML.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.researchVsProcess],
       ),
     ],
   ),
@@ -142,10 +155,11 @@ const List<RoleEntry> open2027Roles = <RoleEntry>[
     isWestCoast: true,
     isDefenseOrClearance: false,
     isOpenListing: true,
+    listingCategory: ListingCategory.salariedPhysics,
     applyDeadline: 'Rolling (Open Now)',
-    salaryRange: r'$82.5k–$169k/yr (Level 1 base)',
+    salaryRange: r'$82.5k–$169k/yr (salaried base)',
     workSetting: 'On-site optics & photonics test lab',
-    typicalSchedule: 'Full-time new-grad engineering',
+    typicalSchedule: 'Full-time salaried new-grad',
     hiringWindow: 'Open Now (2027 NCG)',
     keySkills: <String>[
       'BS Physics Listed',
@@ -205,10 +219,11 @@ const List<RoleEntry> open2027Roles = <RoleEntry>[
     isWestCoast: true,
     isDefenseOrClearance: false,
     isOpenListing: true,
+    listingCategory: ListingCategory.salariedPhysics,
     applyDeadline: 'Rolling (Open Now)',
-    salaryRange: r'$92.5k–$100k/yr (Level I)',
+    salaryRange: r'$92.5k–$100k/yr (salaried Level I)',
     workSetting: 'On-site laser & fab engineering lab',
-    typicalSchedule: 'Standard ~40 hrs/wk',
+    typicalSchedule: 'Full-time salaried (~40 hrs/wk)',
     hiringWindow: 'Open Now (Full-Time)',
     keySkills: <String>[
       'BS Physics Listed',
@@ -248,7 +263,7 @@ const List<RoleEntry> open2027Roles = <RoleEntry>[
       StatementItem(
         id: 'o4-s3',
         category: StatementCategory.whyYouFit,
-        text: 'Explicitly lists a BS in Physics with transparent Process Engineer I compensation in the Portland/Vancouver corridor.',
+        text: 'Explicitly lists a BS in Physics with transparent salaried Process Engineer I pay in the Portland/Vancouver corridor.',
         taggedAxes: <PreferenceAxis>[PreferenceAxis.hardwareVsCode],
       ),
       StatementItem(
@@ -260,191 +275,192 @@ const List<RoleEntry> open2027Roles = <RoleEntry>[
     ],
   ),
   RoleEntry(
-    id: 'open-kla-fse-ncg-2027',
-    track: CareerTrackId.semiconductors,
-    title: 'Semiconductor Field Service Engineer (New College Grad)',
-    company: 'KLA',
-    location: 'Hillsboro, OR',
+    id: 'open-cdph-junior-health-physicist',
+    track: CareerTrackId.energyMedical,
+    title: 'Junior Health Physicist (CA Continuous Exam Track)',
+    company: 'California Dept. of Public Health (CDPH / CalCareers)',
+    location: 'Sacramento, Bay Area, or Southern California',
     isWestCoast: true,
     isDefenseOrClearance: false,
     isOpenListing: true,
-    applyDeadline: 'Rolling (Open Now)',
-    salaryRange: r'$25–$42/hr + shift/OT',
-    workSetting: 'On-site cleanroom & customer fabs',
-    typicalSchedule: 'Fab schedule / rotating support',
-    hiringWindow: 'Open Now (0 yrs exp)',
+    listingCategory: ListingCategory.salariedPhysics,
+    applyDeadline: 'Continuous Filing (Open Now)',
+    salaryRange: r'$65.6k–$86.2k/yr (salaried + pension)',
+    workSetting: 'Field inspections, lab & office',
+    typicalSchedule: 'Full-time salaried (~40 hrs/wk)',
+    hiringWindow: 'Open Now (Seniors Eligible)',
     keySkills: <String>[
-      'BS + 0 Yrs Exp',
-      'Optical / Wafer Inspection',
-      'Hardware Debug',
-      'Customer Comms',
+      'BS Physics Eligible',
+      'Radiation Safety',
+      'Detector Calibration',
+      'No Clearance Required',
     ],
     portals: <RolePortal>[
-      RolePortal(
-        label: 'Apply at KLA',
-        url: 'https://kla.wd1.myworkdayjobs.com/Search/job/Hillsboro-OR/Semiconductor-Field-Service-Engineer---New-College-Grad_2642813-1',
-      ),
+      RolePortal(label: 'CalCareers Portal', url: 'https://calcareers.ca.gov/'),
     ],
     axisPositions: <PreferenceAxis, double>{
-      PreferenceAxis.hardwareVsCode: 0.20,
-      PreferenceAxis.researchVsProcess: 0.75,
+      PreferenceAxis.hardwareVsCode: 0.30,
+      PreferenceAxis.researchVsProcess: 0.80,
       PreferenceAxis.startupVsEnterprise: 0.90,
-      PreferenceAxis.labVsDesk: 0.10,
+      PreferenceAxis.labVsDesk: 0.35,
       PreferenceAxis.commercialVsDefense: 0.05,
     },
     statements: <StatementItem>[
       StatementItem(
-        id: 'o5-s1',
+        id: 'o12-s1',
         category: StatementCategory.typicalTuesday,
-        text: 'Install, calibrate, and diagnose optical wafer-inspection and metrology tools inside Hillsboro cleanrooms.',
+        text: 'Inspect X-ray systems, hospitals, and radioactive material labs using radiation survey instruments and shielding calculations.',
         taggedAxes: <PreferenceAxis>[
           PreferenceAxis.hardwareVsCode,
           PreferenceAxis.labVsDesk,
         ],
       ),
       StatementItem(
-        id: 'o5-s2',
+        id: 'o12-s2',
         category: StatementCategory.typicalTuesday,
-        text: 'Partner with fab process teams to isolate hardware faults and document root causes.',
+        text: 'Evaluate compliance reports and advance toward Associate Health Physicist (\$90.7k–\$125.3k/yr) with state benefits.',
         taggedAxes: <PreferenceAxis>[PreferenceAxis.researchVsProcess],
       ),
       StatementItem(
-        id: 'o5-s3',
+        id: 'o12-s3',
         category: StatementCategory.whyYouFit,
-        text: 'Minimum requirement is a Bachelor degree with 0 years prior work experience; strong launchpad into chip metrology.',
-        taggedAxes: <PreferenceAxis>[PreferenceAxis.startupVsEnterprise],
+        text: 'Built specifically for BS Physics graduates (registered seniors can take the continuous CalCareers exam ahead of June graduation).',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.commercialVsDefense],
       ),
       StatementItem(
-        id: 'o5-s4',
+        id: 'o12-s4',
         category: StatementCategory.honestTradeoff,
-        text: 'Cleanroom gowning and 24/7 customer fab support expectations including possible shift rotations.',
-        taggedAxes: <PreferenceAxis>[PreferenceAxis.labVsDesk],
+        text: 'Requires passing the online civil-service eligibility exam first and includes regulatory compliance documentation.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.researchVsProcess],
       ),
     ],
   ),
+
+  // ===========================================================================
+  // Group 2: Optional Summer 2027 Research Bridges (Short-Term Stipends)
+  // ===========================================================================
   RoleEntry(
-    id: 'open-astranis-reliability-2027',
-    track: CareerTrackId.hardwareTest,
-    title: 'Electrical Reliability Associate (Summer 2027)',
-    company: 'Astranis',
-    location: 'San Francisco, CA',
+    id: 'open-doe-suli-2027',
+    track: CareerTrackId.nationalLabs,
+    title: 'DOE SULI Summer 2027 Laboratory Internship',
+    company: 'DOE National Labs (LBNL / LLNL / SLAC / Sandia CA / PNNL)',
+    location: 'Berkeley, Livermore, Menlo Park, CA; Richland, WA',
     isWestCoast: true,
     isDefenseOrClearance: false,
     isOpenListing: true,
-    applyDeadline: 'Rolling (Open Now)',
-    salaryRange: r'$1,925/wk (salaried associate)',
-    workSetting: 'On-site satellite hardware lab',
-    typicalSchedule: '12-week summer associate (conversion path)',
-    hiringWindow: 'Open Now (Summer 2027)',
+    listingCategory: ListingCategory.summerBridge,
+    applyDeadline: 'Jan 6, 2027 (5 PM ET)',
+    salaryRange: r'$650/wk stipend + housing & travel',
+    workSetting: 'On-site national laboratory',
+    typicalSchedule: '10-week summer research bridge',
+    hiringWindow: 'Open Now (Due Jan 6, 2027)',
     keySkills: <String>[
-      'BS Physics Listed',
-      'Automated Hardware Test',
-      'Electronics Debug',
-      'Graduating Senior Eligible',
+      'Experimental Physics',
+      'Python / Data Capture',
+      'Lab Instrumentation',
+      'Recent BS Eligible',
     ],
     portals: <RolePortal>[
       RolePortal(
-        label: 'Apply at Astranis',
-        url: 'https://job-boards.greenhouse.io/astranis/jobs/4704793006',
+        label: 'Apply via DOE SULI',
+        url: 'https://science.osti.gov/wdts/suli',
       ),
     ],
     axisPositions: <PreferenceAxis, double>{
-      PreferenceAxis.hardwareVsCode: 0.20,
-      PreferenceAxis.researchVsProcess: 0.45,
-      PreferenceAxis.startupVsEnterprise: 0.35,
-      PreferenceAxis.labVsDesk: 0.15,
-      PreferenceAxis.commercialVsDefense: 0.20,
+      PreferenceAxis.hardwareVsCode: 0.30,
+      PreferenceAxis.researchVsProcess: 0.15,
+      PreferenceAxis.startupVsEnterprise: 0.85,
+      PreferenceAxis.labVsDesk: 0.20,
+      PreferenceAxis.commercialVsDefense: 0.30,
     },
     statements: <StatementItem>[
       StatementItem(
-        id: 'o6-s1',
+        id: 'o1-s1',
         category: StatementCategory.typicalTuesday,
-        text: 'Build test benches, run stress and reliability experiments, and automate satellite electronics testing in San Francisco.',
+        text: 'Run mentored experiments on lasers, accelerators, sensors, or detectors at a West Coast DOE lab.',
         taggedAxes: <PreferenceAxis>[
           PreferenceAxis.hardwareVsCode,
-          PreferenceAxis.labVsDesk,
+          PreferenceAxis.researchVsProcess,
         ],
       ),
       StatementItem(
-        id: 'o6-s2',
+        id: 'o1-s2',
         category: StatementCategory.typicalTuesday,
-        text: 'Debug circuit-level failures alongside electrical and RF engineers building commercial broadband satellites.',
+        text: 'Analyze lab runs in Python and write a short research report and final poster with staff scientists.',
         taggedAxes: <PreferenceAxis>[PreferenceAxis.researchVsProcess],
       ),
       StatementItem(
-        id: 'o6-s3',
+        id: 'o1-s3',
         category: StatementCategory.whyYouFit,
-        text: 'Explicitly lists a four-year degree in Physics (including graduating seniors finishing before start) and hardware test automation.',
-        taggedAxes: <PreferenceAxis>[PreferenceAxis.hardwareVsCode],
+        text: 'Explicitly open to graduating seniors and recent BS graduates within 2 years of graduation; select two top labs in one application.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.startupVsEnterprise],
       ),
       StatementItem(
-        id: 'o6-s4',
+        id: 'o1-s4',
         category: StatementCategory.honestTradeoff,
-        text: 'Fast-paced commercial space hardware culture and initial 12-week associate term before full-time conversion.',
-        taggedAxes: <PreferenceAxis>[PreferenceAxis.startupVsEnterprise],
+        text: 'Tight Jan 6 deadline (including two recommendation letters), and it is a 10-week stipend bridge rather than a permanent salary.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.researchVsProcess],
       ),
     ],
   ),
   RoleEntry(
-    id: 'open-rocketlab-avionics-test-i',
-    track: CareerTrackId.hardwareTest,
-    title: 'Avionics Test Engineer I',
-    company: 'Rocket Lab',
-    location: 'Long Beach, CA',
-    isWestCoast: true,
-    isDefenseOrClearance: true,
+    id: 'open-nist-surf-2027',
+    track: CareerTrackId.nationalLabs,
+    title: 'NIST SURF Summer 2027 Research Fellowship',
+    company: 'National Institute of Standards and Technology (NIST)',
+    location: 'Boulder, CO or Gaithersburg, MD',
+    isWestCoast: false,
+    isDefenseOrClearance: false,
     isOpenListing: true,
-    applyDeadline: 'Rolling (Open Now)',
-    salaryRange: r'$68k–$93.5k/yr (base)',
-    workSetting: 'On-site avionics & test lab',
-    typicalSchedule: 'Full-time on-site (launch pace)',
-    hiringWindow: 'Open Now (Level I)',
+    listingCategory: ListingCategory.summerBridge,
+    applyDeadline: 'Jan 26, 2027 (recs Jan 29)',
+    salaryRange: r'$6,390–$7,810 stipend + housing aid',
+    workSetting: 'On-site metrology & physics lab',
+    typicalSchedule: '9–11 week summer fellowship bridge',
+    hiringWindow: 'Open Now (Due Jan 26, 2027)',
     keySkills: <String>[
-      'Automated Test Platforms',
-      'Oscilloscopes & PSUs',
-      'Qualification Testing',
-      'BS Technical Degree',
+      'Precision Measurement',
+      'Lab Automation',
+      'Optics / Electronics',
+      'Graduating Senior Eligible',
     ],
     portals: <RolePortal>[
-      RolePortal(
-        label: 'Apply at Rocket Lab',
-        url: 'https://job-boards.greenhouse.io/rocketlab/jobs/8227130003',
-      ),
+      RolePortal(label: 'NIST SURF Program', url: 'https://www.nist.gov/surf'),
     ],
     axisPositions: <PreferenceAxis, double>{
       PreferenceAxis.hardwareVsCode: 0.25,
-      PreferenceAxis.researchVsProcess: 0.60,
-      PreferenceAxis.startupVsEnterprise: 0.60,
-      PreferenceAxis.labVsDesk: 0.15,
-      PreferenceAxis.commercialVsDefense: 0.55,
+      PreferenceAxis.researchVsProcess: 0.20,
+      PreferenceAxis.startupVsEnterprise: 0.85,
+      PreferenceAxis.labVsDesk: 0.20,
+      PreferenceAxis.commercialVsDefense: 0.15,
     },
     statements: <StatementItem>[
       StatementItem(
-        id: 'o7-s1',
+        id: 'o2-s1',
         category: StatementCategory.typicalTuesday,
-        text: 'Develop automated test hardware and run acceptance and qualification test campaigns for spaceflight avionics.',
+        text: 'Build and characterize precision measurement setups in atomic physics, quantum sensors, lasers, or RF electronics.',
         taggedAxes: <PreferenceAxis>[
           PreferenceAxis.hardwareVsCode,
           PreferenceAxis.labVsDesk,
         ],
       ),
       StatementItem(
-        id: 'o7-s2',
+        id: 'o2-s2',
         category: StatementCategory.typicalTuesday,
-        text: 'Write test procedures, operate bench equipment, and triage hardware anomalies before flight.',
+        text: 'Collaborate with NIST physicists in Boulder or Gaithersburg and present at the end-of-summer symposium.',
         taggedAxes: <PreferenceAxis>[PreferenceAxis.researchVsProcess],
       ),
       StatementItem(
-        id: 'o7-s3',
+        id: 'o2-s3',
         category: StatementCategory.whyYouFit,
-        text: 'Accepts a Bachelor degree in engineering or related technical discipline; directly uses automated lab bench skills.',
-        taggedAxes: <PreferenceAxis>[PreferenceAxis.hardwareVsCode],
+        text: 'Graduating Spring 2027 seniors are explicitly eligible; includes up to \$4,500 housing and \$500 travel assistance.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.commercialVsDefense],
       ),
       StatementItem(
-        id: 'o7-s4',
+        id: 'o2-s4',
         category: StatementCategory.honestTradeoff,
-        text: 'Requires ITAR U.S. person eligibility and tighter schedule pushes around launch integration milestones.',
-        taggedAxes: <PreferenceAxis>[PreferenceAxis.commercialVsDefense],
+        text: 'Short-term summer fellowship in Boulder or Maryland rather than a permanent CA/OR/WA salary; check start date vs exams.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.startupVsEnterprise],
       ),
     ],
   ),
@@ -457,10 +473,11 @@ const List<RoleEntry> open2027Roles = <RoleEntry>[
     isWestCoast: true,
     isDefenseOrClearance: false,
     isOpenListing: true,
+    listingCategory: ListingCategory.summerBridge,
     applyDeadline: 'Rolling (Open Now)',
     salaryRange: r'$30–$48/hr + $900/wk housing',
     workSetting: 'On-site fusion diagnostics lab',
-    typicalSchedule: '12+ weeks starting May or June 2027',
+    typicalSchedule: '12+ week summer internship',
     hiringWindow: 'Open Now (Summer 2027)',
     keySkills: <String>[
       'Experimental Physics',
@@ -506,8 +523,204 @@ const List<RoleEntry> open2027Roles = <RoleEntry>[
       StatementItem(
         id: 'o8-s4',
         category: StatementCategory.honestTradeoff,
-        text: '12-week summer internship format (confirm graduating-senior eligibility in your cover note) in a fast-moving fusion startup.',
+        text: 'Hourly 12-week summer internship rather than permanent salaried role (confirm graduating-senior eligibility in your note).',
         taggedAxes: <PreferenceAxis>[PreferenceAxis.startupVsEnterprise],
+      ),
+    ],
+  ),
+
+  // ===========================================================================
+  // Group 3: Hourly & Aerospace Engineering Options (Clearly Separated)
+  // ===========================================================================
+  RoleEntry(
+    id: 'open-astranis-reliability-2027',
+    track: CareerTrackId.hardwareTest,
+    title: 'Electrical Reliability Associate (Summer 2027)',
+    company: 'Astranis',
+    location: 'San Francisco, CA',
+    isWestCoast: true,
+    isDefenseOrClearance: false,
+    isOpenListing: true,
+    listingCategory: ListingCategory.hourlyOrEngineering,
+    applyDeadline: 'Rolling (Open Now)',
+    salaryRange: r'$1,925/wk (12-week associate)',
+    workSetting: 'On-site satellite hardware lab',
+    typicalSchedule: '12-week associate (conversion path)',
+    hiringWindow: 'Open Now (Summer 2027)',
+    keySkills: <String>[
+      'BS Physics Listed',
+      'Automated Hardware Test',
+      'EE Reliability',
+      'Graduating Senior Eligible',
+    ],
+    portals: <RolePortal>[
+      RolePortal(
+        label: 'Apply at Astranis',
+        url: 'https://job-boards.greenhouse.io/astranis/jobs/4704793006',
+      ),
+    ],
+    axisPositions: <PreferenceAxis, double>{
+      PreferenceAxis.hardwareVsCode: 0.20,
+      PreferenceAxis.researchVsProcess: 0.45,
+      PreferenceAxis.startupVsEnterprise: 0.35,
+      PreferenceAxis.labVsDesk: 0.15,
+      PreferenceAxis.commercialVsDefense: 0.20,
+    },
+    statements: <StatementItem>[
+      StatementItem(
+        id: 'o6-s1',
+        category: StatementCategory.typicalTuesday,
+        text: 'Build test benches, run stress and reliability experiments, and automate satellite electronics testing in San Francisco.',
+        taggedAxes: <PreferenceAxis>[
+          PreferenceAxis.hardwareVsCode,
+          PreferenceAxis.labVsDesk,
+        ],
+      ),
+      StatementItem(
+        id: 'o6-s2',
+        category: StatementCategory.typicalTuesday,
+        text: 'Debug circuit-level failures alongside electrical and RF engineers building commercial broadband satellites.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.researchVsProcess],
+      ),
+      StatementItem(
+        id: 'o6-s3',
+        category: StatementCategory.whyYouFit,
+        text: 'Explicitly lists a four-year degree in Physics (including graduating seniors finishing before start) and hardware test automation.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.hardwareVsCode],
+      ),
+      StatementItem(
+        id: 'o6-s4',
+        category: StatementCategory.honestTradeoff,
+        text: 'Engineering-focused 12-week salaried associate contract before full-time conversion in a fast-paced satellite startup.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.startupVsEnterprise],
+      ),
+    ],
+  ),
+  RoleEntry(
+    id: 'open-kla-fse-ncg-2027',
+    track: CareerTrackId.semiconductors,
+    title: 'Semiconductor Field Service Engineer (New College Grad)',
+    company: 'KLA',
+    location: 'Hillsboro, OR',
+    isWestCoast: true,
+    isDefenseOrClearance: false,
+    isOpenListing: true,
+    listingCategory: ListingCategory.hourlyOrEngineering,
+    applyDeadline: 'Rolling (Open Now)',
+    salaryRange: r'$25–$42/hr (hourly + shift/OT)',
+    workSetting: 'On-site cleanroom & customer fabs',
+    typicalSchedule: 'Hourly fab schedule / rotating support',
+    hiringWindow: 'Open Now (0 yrs exp)',
+    keySkills: <String>[
+      'BS + 0 Yrs Exp',
+      'Optical / Wafer Inspection',
+      'Hardware Debug',
+      'Field Engineering',
+    ],
+    portals: <RolePortal>[
+      RolePortal(
+        label: 'Apply at KLA',
+        url: 'https://kla.wd1.myworkdayjobs.com/Search/job/Hillsboro-OR/Semiconductor-Field-Service-Engineer---New-College-Grad_2642813-1',
+      ),
+    ],
+    axisPositions: <PreferenceAxis, double>{
+      PreferenceAxis.hardwareVsCode: 0.20,
+      PreferenceAxis.researchVsProcess: 0.75,
+      PreferenceAxis.startupVsEnterprise: 0.90,
+      PreferenceAxis.labVsDesk: 0.10,
+      PreferenceAxis.commercialVsDefense: 0.05,
+    },
+    statements: <StatementItem>[
+      StatementItem(
+        id: 'o5-s1',
+        category: StatementCategory.typicalTuesday,
+        text: 'Install, calibrate, and diagnose optical wafer-inspection and metrology tools inside Hillsboro cleanrooms.',
+        taggedAxes: <PreferenceAxis>[
+          PreferenceAxis.hardwareVsCode,
+          PreferenceAxis.labVsDesk,
+        ],
+      ),
+      StatementItem(
+        id: 'o5-s2',
+        category: StatementCategory.typicalTuesday,
+        text: 'Partner with fab process teams to isolate hardware faults and document root causes.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.researchVsProcess],
+      ),
+      StatementItem(
+        id: 'o5-s3',
+        category: StatementCategory.whyYouFit,
+        text: 'Minimum requirement is a Bachelor degree with 0 years prior work experience; hands-on optical metrology hardware.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.startupVsEnterprise],
+      ),
+      StatementItem(
+        id: 'o5-s4',
+        category: StatementCategory.honestTradeoff,
+        text: 'Hourly field-service engineering role with cleanroom gowning and 24/7 customer fab shift expectations.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.labVsDesk],
+      ),
+    ],
+  ),
+  RoleEntry(
+    id: 'open-rocketlab-avionics-test-i',
+    track: CareerTrackId.hardwareTest,
+    title: 'Avionics Test Engineer I',
+    company: 'Rocket Lab',
+    location: 'Long Beach, CA',
+    isWestCoast: true,
+    isDefenseOrClearance: true,
+    isOpenListing: true,
+    listingCategory: ListingCategory.hourlyOrEngineering,
+    applyDeadline: 'Rolling (Open Now)',
+    salaryRange: r'$68k–$93.5k/yr (salaried eng)',
+    workSetting: 'On-site avionics & test lab',
+    typicalSchedule: 'Full-time on-site (launch pace)',
+    hiringWindow: 'Open Now (Level I)',
+    keySkills: <String>[
+      'Automated Test Platforms',
+      'Oscilloscopes & PSUs',
+      'Avionics Qualification',
+      'BS Technical Degree',
+    ],
+    portals: <RolePortal>[
+      RolePortal(
+        label: 'Apply at Rocket Lab',
+        url: 'https://job-boards.greenhouse.io/rocketlab/jobs/8227130003',
+      ),
+    ],
+    axisPositions: <PreferenceAxis, double>{
+      PreferenceAxis.hardwareVsCode: 0.25,
+      PreferenceAxis.researchVsProcess: 0.60,
+      PreferenceAxis.startupVsEnterprise: 0.60,
+      PreferenceAxis.labVsDesk: 0.15,
+      PreferenceAxis.commercialVsDefense: 0.55,
+    },
+    statements: <StatementItem>[
+      StatementItem(
+        id: 'o7-s1',
+        category: StatementCategory.typicalTuesday,
+        text: 'Develop automated test hardware and run acceptance and qualification test campaigns for spaceflight avionics.',
+        taggedAxes: <PreferenceAxis>[
+          PreferenceAxis.hardwareVsCode,
+          PreferenceAxis.labVsDesk,
+        ],
+      ),
+      StatementItem(
+        id: 'o7-s2',
+        category: StatementCategory.typicalTuesday,
+        text: 'Write test procedures, operate bench equipment, and triage hardware anomalies before flight.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.researchVsProcess],
+      ),
+      StatementItem(
+        id: 'o7-s3',
+        category: StatementCategory.whyYouFit,
+        text: 'Salaried Level I role accepting a Bachelor degree in engineering or related technical discipline.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.hardwareVsCode],
+      ),
+      StatementItem(
+        id: 'o7-s4',
+        category: StatementCategory.honestTradeoff,
+        text: 'Aerospace avionics engineering focus (less pure physics), ITAR eligible, and tight launch-schedule pushes.',
+        taggedAxes: <PreferenceAxis>[PreferenceAxis.commercialVsDefense],
       ),
     ],
   ),
@@ -520,8 +733,9 @@ const List<RoleEntry> open2027Roles = <RoleEntry>[
     isWestCoast: true,
     isDefenseOrClearance: true,
     isOpenListing: true,
+    listingCategory: ListingCategory.hourlyOrEngineering,
     applyDeadline: 'Rolling (Open Now)',
-    salaryRange: r'$90k–$136k/yr (base)',
+    salaryRange: r'$90k–$136k/yr (salaried eng)',
     workSetting: 'On-site hardware & test facility',
     typicalSchedule: 'Full-time new-grad engineering',
     hiringWindow: 'Open Now (Class of 2027)',
@@ -563,26 +777,47 @@ const List<RoleEntry> open2027Roles = <RoleEntry>[
       StatementItem(
         id: 'o9-s3',
         category: StatementCategory.whyYouFit,
-        text: 'Dedicated Class of 2027 opening combining physical thermal modeling, sensor instrumentation, and data correlation.',
+        text: 'Salaried Class of 2027 opening combining heat-transfer modeling, sensor instrumentation, and data correlation.',
         taggedAxes: <PreferenceAxis>[PreferenceAxis.hardwareVsCode],
       ),
       StatementItem(
         id: 'o9-s4',
         category: StatementCategory.honestTradeoff,
-        text: 'ITAR U.S. person requirement and high-tempo launch startup hours near test milestones.',
+        text: 'Mechanical/aerospace thermal engineering track (ITAR required) with high-tempo launch-startup hours.',
         taggedAxes: <PreferenceAxis>[PreferenceAxis.commercialVsDefense],
       ),
     ],
   ),
 ];
 
-/// Ten curated West Coast and BS-physics-friendly employers to monitor for
-/// rolling winter and spring new-grad openings.
+/// Twelve curated West Coast and BS-physics-friendly employers to monitor for
+/// rolling winter and spring salaried openings.
 const List<TargetEmployer> targetEmployersWatchlist = <TargetEmployer>[
+  TargetEmployer(
+    name: 'LBNL, LLNL, SLAC & Sandia CA',
+    location: 'Berkeley, Livermore & Menlo Park, CA',
+    focus: 'Salaried Scientific Engineering Associate, Post-Baccalaureate Research Associate, and entry physics lab roles.',
+    boardLabel: 'LBNL Careers',
+    boardUrl: 'https://jobs.lbl.gov/',
+  ),
+  TargetEmployer(
+    name: 'Oxford Instruments Asylum Research',
+    location: 'Santa Barbara, CA',
+    focus: 'Salaried Atomic Force Microscope (AFM) Test Engineer 1 (~77k–81k/yr) and scientific instrumentation roles hiring BS Physics grads.',
+    boardLabel: 'Oxford Instruments',
+    boardUrl: 'https://www.oxinst.com/careers/',
+  ),
+  TargetEmployer(
+    name: 'Oregon Physics',
+    location: 'Portland metro, OR & Menlo Park, CA',
+    focus: 'Charged-particle optics, plasma physics, and electron/ion beam instruments hiring early-career BS Physics graduates.',
+    boardLabel: 'Oregon Physics',
+    boardUrl: 'https://www.oregon-physics.com/',
+  ),
   TargetEmployer(
     name: 'Keysight Technologies',
     location: 'Santa Rosa, CA',
-    focus: 'Test instrumentation, RF gear, and PyVISA applications engineering (watch for new-grad Applications & Test drops).',
+    focus: 'Salaried test instrumentation, RF gear, and PyVISA applications engineering roles.',
     boardLabel: 'Keysight Jobs',
     boardUrl: 'https://jobs.keysight.com/external',
   ),
@@ -596,28 +831,28 @@ const List<TargetEmployer> targetEmployersWatchlist = <TargetEmployer>[
   TargetEmployer(
     name: 'Apple Hardware Technologies',
     location: 'Cupertino & San Diego, CA; Beaverton, OR',
-    focus: 'Camera, optical sensor, and hardware validation new-grad cohorts opening in winter and spring waves.',
+    focus: 'Camera, optical sensor, and hardware validation salaried new-grad cohorts opening in winter and spring waves.',
     boardLabel: 'Apple Careers',
     boardUrl: 'https://www.apple.com/careers/us/',
   ),
   TargetEmployer(
     name: 'Applied Materials',
     location: 'Santa Clara, CA; Hillsboro, OR',
-    focus: 'New College Graduate Process Engineer and rotational Field Service Engineer cohorts.',
+    focus: 'Salaried New College Graduate Process Engineer and rotational Field Service Engineer cohorts.',
     boardLabel: 'Applied Materials',
     boardUrl: 'https://careers.appliedmaterials.com/careers',
   ),
   TargetEmployer(
     name: 'Lam Research',
     location: 'Fremont, CA; Tualatin, OR',
-    focus: 'Early-career Field Service, Plasma/RF, and etch/deposition hardware engineering tracks.',
+    focus: 'Early-career Plasma/RF, Process, and etch/deposition hardware engineering tracks.',
     boardLabel: 'Lam Research',
     boardUrl: 'https://careers.lamresearch.com/careers',
   ),
   TargetEmployer(
     name: 'ASML',
     location: 'San Diego & San Jose, CA',
-    focus: 'EUV laser light sources (Cymer) and wafer metrology hardware integration and customer support.',
+    focus: 'EUV laser light sources (Cymer) and wafer metrology optical hardware integration and customer support.',
     boardLabel: 'ASML Careers',
     boardUrl: 'https://www.asml.com/en/careers',
   ),
@@ -631,7 +866,7 @@ const List<TargetEmployer> targetEmployersWatchlist = <TargetEmployer>[
   TargetEmployer(
     name: 'Helion Energy & Zap Energy',
     location: 'Everett, WA (Seattle metro)',
-    focus: 'Commercial fusion hardware, pulsed-power electronics, and plasma diagnostics (rolling just-in-time postings).',
+    focus: 'Commercial fusion hardware, pulsed-power electronics, and plasma diagnostics (rolling postings).',
     boardLabel: 'Helion Careers',
     boardUrl: 'https://www.helionenergy.com/careers',
   ),
@@ -642,63 +877,60 @@ const List<TargetEmployer> targetEmployersWatchlist = <TargetEmployer>[
     boardLabel: 'Siemens Healthineers',
     boardUrl: 'https://careers.siemens-healthineers.com/global/en',
   ),
-  TargetEmployer(
-    name: 'LBNL, LLNL, SLAC & Sandia CA',
-    location: 'Berkeley, Livermore & Menlo Park, CA',
-    focus: 'Post-Baccalaureate Research Associate and entry lab technologist postings opening dynamically as grants fund.',
-    boardLabel: 'LBNL Careers',
-    boardUrl: 'https://jobs.lbl.gov/',
-  ),
 ];
 
 /// Fourteen PII-free interactive Action Plan items spanning Winter Break
-/// (Dec 29, 2026) through Graduation (June 2027).
+/// (Dec 29, 2026) through Graduation (June 2027), prioritizing salaried
+/// BS-Physics roles first.
 const List<ActionPlanItem> physicsActionPlanItems = <ActionPlanItem>[
-  // Sprint 1: Immediate Deadlines & Alerts (Dec 29 – Jan 10)
+  // Sprint 1: Immediate Salaried Deadlines & Alerts (Dec 29 – Jan 11)
   ActionPlanItem(
-    id: 'p1-suli',
+    id: 'p1-lbnl-atlas',
     phase: ActionPhase.sprint1Setup,
-    title: 'Submit DOE SULI Summer 2027 Application',
-    timeframe: 'Due Jan 6, 2027 (5 PM ET)',
-    summary: 'Apply to two West Coast DOE national labs (LBNL, LLNL, SLAC, Sandia CA, or PNNL) before the Jan 6 cutoff.',
+    title: 'Apply to LBNL Physics Division ATLAS Associate (Salaried)',
+    timeframe: 'Priority Jan 11, 2027',
+    summary: 'Full-time salaried (\$87.6k–\$92.4k/yr) BS Physics role in Berkeley testing CERN LHC silicon detectors (no clearance).',
     details: <String>[
-      'SULI explicitly accepts graduating seniors and recent bachelor graduates within two years of graduation.',
-      'Both your application and two faculty/research recommendation letters must be submitted by Jan 6 at 5:00 PM ET.',
-      'Highlight hands-on PyVISA instrument automation, nonlinear circuit modeling, and lab debugging in the research essays.',
+      'Explicitly requires a BS in Physics, uses automated Python/C++ DAQ and electrical QC testing, and has zero security clearance.',
+      'For full consideration, submit your application and faculty reference letters by January 11, 2027 via AcademicJobsOnline #33690.',
+      'Also review LBNL Accelerator & Applied Physics (#7708, \$86.4k–\$108k/yr) if real-time instrumentation controls appeals to you.',
     ],
     subSteps: <ActionSubStep>[
       ActionSubStep(
-        id: 'p1-suli-1',
-        label: 'Create DOE WDTS account and select top two West Coast labs (e.g. LBNL and LLNL/SLAC)',
+        id: 'p1-lbnl-atlas-1',
+        label: 'Email two physics/research recommenders immediately for the Jan 11 priority review deadline',
       ),
       ActionSubStep(
-        id: 'p1-suli-2',
-        label: 'Email two physics/research recommenders immediately with the Jan 6 (5 PM ET) deadline',
+        id: 'p1-lbnl-atlas-2',
+        label: 'Tailor resume and short cover letter around PyVISA bench automation, electrical QC, and Python modeling',
       ),
       ActionSubStep(
-        id: 'p1-suli-3',
-        label: 'Draft short research essays highlighting Python/PyVISA bench automation and physical modeling',
-      ),
-      ActionSubStep(
-        id: 'p1-suli-4',
-        label:
-            'Upload unofficial transcript and submit before Jan 6 at 5 PM ET',
+        id: 'p1-lbnl-atlas-3',
+        label: 'Submit complete application on AcademicJobsOnline (#33690) before Jan 11, 2027',
       ),
     ],
     links: <RolePortal>[
       RolePortal(
-        label: 'DOE SULI Portal',
-        url: 'https://science.osti.gov/wdts/suli',
+        label: 'LBNL Job #7774',
+        url: 'https://jobs.lbl.gov/jobs/scientific-engineering-associate-7774',
+      ),
+      RolePortal(
+        label: 'Apply via AcademicJobsOnline',
+        url: 'https://academicjobsonline.org/ajo/jobs/33690',
+      ),
+      RolePortal(
+        label: 'LBNL ATAP #7708',
+        url: 'https://jobs.lbl.gov/jobs/scientific-engineering-associate-7708',
       ),
     ],
     templates: <ActionCopyTemplate>[
       ActionCopyTemplate(
-        title: 'Urgent SULI Recommender Email',
-        body: '''Subject: Quick recommendation request for DOE SULI (Jan 6 deadline)
+        title: 'Recommender Email (LBNL Jan 11 / SULI Jan 6)',
+        body: '''Subject: Reference letter request for LBNL Physics Associate (Jan 11 priority)
 
 Dear Professor [Name],
 
-I am applying to the DOE SULI Summer 2027 laboratory program (targeting West Coast national labs) as a graduating Physics senior, and the recommendation deadline is January 6 at 5:00 PM ET. Would you be willing to submit a short recommendation letter? I can send over my current resume, unofficial transcript, and a quick bullet list of my lab research right away so it is easy to complete.
+I am applying for the full-time Scientific Engineering Associate role in Berkeley Lab's Physics Division (ATLAS silicon detector electrical testing), which has a priority review deadline of January 11, 2027 (and optionally DOE SULI on January 6). Would you be willing to submit a recommendation letter? I can send my updated resume, unofficial transcript, and a brief summary of my automated lab research right away.
 
 Thank you so much for your support,
 [Your Name]''',
@@ -708,30 +940,30 @@ Thank you so much for your support,
   ActionPlanItem(
     id: 'p1-open-apply',
     phase: ActionPhase.sprint1Setup,
-    title: 'Apply to Live Open 2027 West Coast Listings',
-    timeframe: 'Dec 29 – Jan 10',
-    summary: 'Rate the 9 Open Now cards in the Taste tab and submit your top 3 to 5 live West Coast applications.',
+    title: 'Apply to Salaried Physics Open Listings & CalCareers Exam',
+    timeframe: 'Dec 29 – Jan 15',
+    summary: 'Filter Tracks by Salaried Physics to apply to NVIDIA Optical Test, nLIGHT Process I, and the CalCareers Junior Health Physicist exam.',
     details: <String>[
-      'Open the Tracks view in Taste and tap the Open Now filter to review all 9 verified live 2027 requisitions.',
-      'Rolling industry requisitions at NVIDIA, nLIGHT, KLA, Astranis, Pacific Fusion, Rocket Lab, and Relativity Space close once filled.',
-      'Skip pure software-engineering postings and focus on hands-on hardware test, optics, metrology, fusion, and lab roles.',
+      'Open the Tracks view in Taste and tap Salaried Physics to see permanent annual-salary roles built for BS Physics graduates first.',
+      'Registered graduating seniors can take the continuous online CalCareers Junior Health Physicist exam now (\$65.6k–\$86.2k/yr) to get on the California state eligibility list before June.',
+      'Hourly and aerospace-engineering roles (Astranis, KLA hourly FSE, Rocket Lab, Relativity) are separated under Open Now · Hourly / Engineering if you want backup options.',
     ],
     subSteps: <ActionSubStep>[
       ActionSubStep(
         id: 'p1-open-apply-1',
-        label: 'Rate the 9 Open Now cards in the Taste tab to pick top matches',
+        label: 'Filter Tracks by Salaried Physics and rate all 5 salaried BS-Physics listings',
       ),
       ActionSubStep(
         id: 'p1-open-apply-2',
-        label: 'Apply to NVIDIA Optical Package Test NCG 2027 and nLIGHT Process Engineer I',
+        label: 'Submit NVIDIA Optical Package Test NCG 2027 and nLIGHT Process Engineer I',
       ),
       ActionSubStep(
         id: 'p1-open-apply-3',
-        label: 'Apply to Astranis Electrical Reliability Associate and KLA Semiconductor FSE NCG',
+        label: 'Create a CalCareers account and complete the continuous Junior Health Physicist online exam',
       ),
       ActionSubStep(
         id: 'p1-open-apply-4',
-        label: 'Apply to Pacific Fusion X-Ray Diagnostics and Rocket Lab or Relativity Test I',
+        label: 'Optionally review the separated Hourly / Engineering cards only if you want backup aerospace or field-service roles',
       ),
     ],
     links: <RolePortal>[
@@ -740,33 +972,58 @@ Thank you so much for your support,
         url: 'https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Optical-Package-Test-Engineer---New-College-Grad-2027_JR2029525',
       ),
       RolePortal(
-        label: 'Astranis Reliability Associate',
-        url: 'https://job-boards.greenhouse.io/astranis/jobs/4704793006',
+        label: 'nLIGHT Process I',
+        url: 'https://jobs.jobvite.com/nlight/job/oAReBfw0',
       ),
+      RolePortal(label: 'CalCareers Portal', url: 'https://calcareers.ca.gov/'),
+    ],
+  ),
+  ActionPlanItem(
+    id: 'p1-suli',
+    phase: ActionPhase.sprint1Setup,
+    title: 'Optional Summer Bridges: DOE SULI (Jan 6) & NIST SURF (Jan 26)',
+    timeframe: 'Due Jan 6 & Jan 26',
+    summary: 'Only if you want a paid 10-week national-lab summer research bridge alongside permanent salaried applications.',
+    details: <String>[
+      'Both DOE SULI (West Coast DOE labs, due Jan 6 at 5 PM ET) and NIST SURF (Boulder CO / Gaithersburg MD, due Jan 26) accept graduating BS Physics seniors.',
+      'These pay short-term stipends plus housing/travel rather than permanent annual salaries, so prioritize permanent roles like LBNL #7774 if time is tight.',
+    ],
+    subSteps: <ActionSubStep>[
+      ActionSubStep(
+        id: 'p1-suli-1',
+        label: 'Decide whether to apply for a summer research bridge in addition to permanent salaried jobs',
+      ),
+      ActionSubStep(
+        id: 'p1-suli-2',
+        label: 'If applying to DOE SULI, submit application + 2 letters by Jan 6 at 5:00 PM ET',
+      ),
+      ActionSubStep(
+        id: 'p1-suli-3',
+        label: 'If applying to NIST SURF, verify Boulder start dates vs exams and submit by Jan 26 (letters Jan 29)',
+      ),
+    ],
+    links: <RolePortal>[
       RolePortal(
-        label: 'KLA FSE NCG (Hillsboro)',
-        url: 'https://kla.wd1.myworkdayjobs.com/Search/job/Hillsboro-OR/Semiconductor-Field-Service-Engineer---New-College-Grad_2642813-1',
+        label: 'DOE SULI Portal',
+        url: 'https://science.osti.gov/wdts/suli',
       ),
-      RolePortal(
-        label: 'Pacific Fusion X-Ray',
-        url: 'https://job-boards.greenhouse.io/pacificfusion/jobs/4505604009',
-      ),
+      RolePortal(label: 'NIST SURF Program', url: 'https://www.nist.gov/surf'),
     ],
   ),
   ActionPlanItem(
     id: 'p1-alerts',
     phase: ActionPhase.sprint1Setup,
-    title: 'Set Up Automated West Coast Job Alerts',
-    timeframe: 'Dec 29 – Jan 10',
-    summary: 'Configure weekly alerts on LinkedIn, physics boards, ChipPath, and USAJOBS so new Wave 1/2 postings come to you.',
+    title: 'Set Up Automated West Coast Physics Job Alerts',
+    timeframe: 'Dec 29 – Jan 11',
+    summary: 'Configure weekly alerts on AcademicJobsOnline, APS/Physics Today, LinkedIn, CalCareers, and USAJOBS.',
     details: <String>[
       'Filter alerts to California, Oregon, and Washington first so your inbox stays high-signal.',
-      'Exclude senior/PhD titles where possible and search for Test Engineer, Optical Engineer, Metrology, Applications Engineer, and Post-Baccalaureate.',
+      'Include physics-major titles alongside industry titles: Scientific Engineering Associate, Staff Research Associate, Health Physicist, Radiation Safety Specialist, Optical/Laser Engineer I, and Metrology.',
     ],
     subSteps: <ActionSubStep>[
       ActionSubStep(
         id: 'p1-alerts-1',
-        label: 'Save two LinkedIn weekly alerts (Hardware/Optical/Test and Process/Metrology/Applications) filtered to CA, OR, WA',
+        label: 'Bookmark AcademicJobsOnline and LBNL/SLAC boards for salaried Physics Division & SRA postings',
       ),
       ActionSubStep(
         id: 'p1-alerts-2',
@@ -774,14 +1031,18 @@ Thank you so much for your support,
       ),
       ActionSubStep(
         id: 'p1-alerts-3',
-        label: 'Bookmark SPIE, WorkinOptics, and ChipPath (SEMI/NNME) for a 15-minute Monday scan',
+        label: 'Save weekly LinkedIn alerts (Optical/Test/Metrology and Health Physics/Data Analyst) in CA, OR, WA',
       ),
       ActionSubStep(
         id: 'p1-alerts-4',
-        label: 'Create a USAJOBS account with alerts for GS-1310 (Physicist) and GS-0801 (General Engineering) in CA, OR, WA',
+        label: 'Set USAJOBS alerts for GS-1306 (Health Physicist) and GS-1310 (Physicist) in CA, OR, WA',
       ),
     ],
     links: <RolePortal>[
+      RolePortal(
+        label: 'AcademicJobsOnline',
+        url: 'https://academicjobsonline.org/',
+      ),
       RolePortal(
         label: 'APS Physics Jobs',
         url: 'https://www.apsphysicsjobs.com/',
@@ -790,63 +1051,26 @@ Thank you so much for your support,
         label: 'Physics Today Jobs',
         url: 'https://jobs.physicstoday.org/',
       ),
-      RolePortal(
-        label: 'ChipPath Semiconductor Jobs',
-        url: 'https://nnme.org/chippath/',
-      ),
       RolePortal(label: 'USAJOBS', url: 'https://www.usajobs.gov/'),
     ],
   ),
-  ActionPlanItem(
-    id: 'p1-nist-surf',
-    phase: ActionPhase.sprint1Setup,
-    title: 'Submit NIST SURF Summer 2027 Application',
-    timeframe: 'Due Jan 26, 2027',
-    summary: 'Apply for the 9-to-11-week NIST precision-measurement fellowship (explicitly open to graduating Spring 2027 seniors).',
-    details: <String>[
-      'Offers \$6,390 to \$7,810 stipend plus up to \$4,500 housing and \$500 travel assistance.',
-      'Boulder, CO is a premier hub for atomic physics, lasers, optics, and quantum instrumentation.',
-      'Verify summer start dates against your final exam and commencement schedule before submitting.',
-    ],
-    subSteps: <ActionSubStep>[
-      ActionSubStep(
-        id: 'p1-nist-surf-1',
-        label: 'Verify NIST SURF Boulder/Gaithersburg summer start dates against final exams and graduation',
-      ),
-      ActionSubStep(
-        id: 'p1-nist-surf-2',
-        label: 'Confirm two recommenders can submit letters by Jan 29, 2027',
-      ),
-      ActionSubStep(
-        id: 'p1-nist-surf-3',
-        label: 'Tailor personal statement around precision instrumentation, measurement limits, and experimental physics',
-      ),
-      ActionSubStep(
-        id: 'p1-nist-surf-4',
-        label: 'Submit NIST SURF application before Jan 26, 2027 (11:59 PM ET)',
-      ),
-    ],
-    links: <RolePortal>[
-      RolePortal(label: 'NIST SURF Program', url: 'https://www.nist.gov/surf'),
-    ],
-  ),
 
-  // Sprint 2: Three Tailored Resumes & Lab Portfolio (Jan 11 – Jan 25)
+  // Sprint 2: Three Tailored Resumes & Lab Portfolio (Jan 12 – Jan 25)
   ActionPlanItem(
     id: 'p2-res-test',
     phase: ActionPhase.sprint2Resumes,
-    title: 'Resume A: Hardware Test, Instrumentation & Validation',
-    timeframe: 'Jan 11 – Jan 15',
-    summary: 'Build a 1-page resume tailored to Tektronix, Apple Validation, Astranis, Rocket Lab, and lab-bench test roles.',
+    title: 'Resume A: Experimental Physics, National Labs & Detectors',
+    timeframe: 'Jan 12 – Jan 15',
+    summary: 'Build a 1-page resume tailored to LBNL Scientific Engineering Associate, UC Staff Research Associate, and instrument makers.',
     details: <String>[
-      'Lead with a dense Technical Skills line: Python, PyVISA, Oscilloscopes, Function Generators, Power Supplies, LRC Circuits, Automated Test Benches.',
-      'Put your automated nonlinear circuit research at the top of Experience/Projects with concrete instrumentation details.',
+      'Lead with a dense Lab & Measurement Skills line: Python, PyVISA, Automated DAQ, Oscilloscopes, Function Generators, Power Supplies, Nonlinear Parameter Estimation.',
+      'Put your automated nonlinear circuit research at the top of Experience/Projects with concrete measurement-limit workarounds.',
       'Include multi-year Physics Club officer leadership to signal ownership and teamwork.',
     ],
     subSteps: <ActionSubStep>[
       ActionSubStep(
         id: 'p2-res-test-1',
-        label: 'Put hardware test & PyVISA skills line right below Education',
+        label: 'Put experimental physics & PyVISA skills line right below Education',
       ),
       ActionSubStep(
         id: 'p2-res-test-2',
@@ -859,17 +1083,18 @@ Thank you so much for your support,
       ),
       ActionSubStep(
         id: 'p2-res-test-4',
-        label: 'Export clean 1-page PDF (LastName_Resume_HardwareTest.pdf)',
+        label:
+            'Export clean 1-page PDF (LastName_Resume_ExperimentalPhysics.pdf)',
       ),
     ],
     templates: <ActionCopyTemplate>[
       ActionCopyTemplate(
-        title: 'Resume A Bullet Outline (Hardware Test)',
-        body: '''SKILLS: Python, PyVISA, Oscilloscopes, Programmable Function Generators & Power Supplies, LRC Circuit Debugging, Automated Data Acquisition, Error Analysis
+        title: 'Resume A Bullet Outline (Experimental Physics & Labs)',
+        body: '''SKILLS: Experimental Physics, Python, PyVISA, Automated Data Acquisition (DAQ), Oscilloscopes, Programmable Function Generators & Power Supplies, Series LRC Circuits, Uncertainty Analysis
 
 EXPERIENCE / RESEARCH BULLETS:
-- Automated voltage-sweep data collection for a nonlinear LRC circuit bench using Python and PyVISA, eliminating manual logging errors across multi-hour test runs.
-- Diagnosed vendor communication bugs and worked around low-current instrument measurement limits to capture reproducible waveform data.
+- Automated multi-hour voltage-sweep data collection for a nonlinear LRC circuit bench using Python and PyVISA, eliminating manual logging errors across experimental runs.
+- Diagnosed instrument communication bugs and engineered a workaround for low-current equipment limits to capture reproducible waveform data.
 - Led an undergraduate Physics Club for three years (President and Vice President), coordinating technical demos, lab outreach, and peer mentoring.''',
       ),
     ],
@@ -877,13 +1102,13 @@ EXPERIENCE / RESEARCH BULLETS:
   ActionPlanItem(
     id: 'p2-res-optics',
     phase: ActionPhase.sprint2Resumes,
-    title: 'Resume B: Optics, Semiconductors & Precision Measurement',
+    title: 'Resume B: Optics, Lasers & Precision Measurement',
     timeframe: 'Jan 16 – Jan 20',
-    summary: 'Build a 1-page resume tailored to NVIDIA Optical Test, nLIGHT, KLA, Applied Materials, Lam, ASML, and Coherent.',
+    summary: 'Build a 1-page resume tailored to NVIDIA Optical Test, nLIGHT, Oxford Instruments, Oregon Physics, Coherent, and ASML.',
     details: <String>[
       'Emphasize experimental characterization, statistical analysis of noisy lab measurements, curve fitting, and root-cause troubleshooting.',
       'List relevant upper-division labs (optics, electronics, modern physics, thermodynamics, statistical mechanics).',
-      'Mirror keywords directly from each posting (metrology, optical power measurement, process characterization, SPC).',
+      'Mirror keywords directly from each posting (optical power measurement, laser characterization, metrology, SPC).',
     ],
     subSteps: <ActionSubStep>[
       ActionSubStep(
@@ -900,12 +1125,12 @@ EXPERIENCE / RESEARCH BULLETS:
       ),
       ActionSubStep(
         id: 'p2-res-optics-4',
-        label: 'Export clean 1-page PDF (LastName_Resume_OpticsSemi.pdf)',
+        label: 'Export clean 1-page PDF (LastName_Resume_OpticsMetrology.pdf)',
       ),
     ],
     templates: <ActionCopyTemplate>[
       ActionCopyTemplate(
-        title: 'Resume B Bullet Outline (Optics & Semiconductors)',
+        title: 'Resume B Bullet Outline (Optics & Precision Measurement)',
         body: '''SKILLS: Experimental Characterization, Optical & Electrical Measurement, Python (NumPy, SciPy, Matplotlib), Curve Fitting, Parameter Estimation, Root-Cause Debugging
 
 EXPERIENCE / RESEARCH BULLETS:
@@ -918,37 +1143,37 @@ EXPERIENCE / RESEARCH BULLETS:
   ActionPlanItem(
     id: 'p2-res-apps',
     phase: ActionPhase.sprint2Resumes,
-    title: 'Resume C: Applications, Fusion & National Labs',
+    title: 'Resume C: Health Physics, Applications & Quantitative Analysis',
     timeframe: 'Jan 21 – Jan 25',
-    summary: 'Build a 1-page Applications/Fusion resume plus a 2-page federal/national-lab resume (with hours/week and GPA).',
+    summary: 'Build a 1-page Applications/Health Physics/Analyst resume plus a 2-page state/federal version (with hours/week and Physics units).',
     details: <String>[
-      'Applications roles (Keysight, KLA, test vendors) prize technical communication, manual debugging, and leadership alongside bench skills.',
-      'Fusion and national lab teams care about LRC/pulsed-circuit intuition, vacuum/diagnostic curiosity, and experimental rigor.',
-      'For USAJOBS federal roles, keep a dedicated 2-page federal resume listing hours worked per week, month/year dates, and Physics credit hours.',
+      'Health Physics (CDPH, UC Health, USAJOBS GS-1306) checks explicit semester hours in physics, calculus, modern/nuclear physics, and lab safety.',
+      'Applications roles (Keysight, Oxford Instruments) prize vendor-manual debugging, technical presentations, and club leadership.',
+      'Keep a dedicated 2-page federal/state resume listing hours worked per week, month/year dates, GPA, and total Physics semester credit hours.',
     ],
     subSteps: <ActionSubStep>[
       ActionSubStep(
         id: 'p2-res-apps-1',
-        label: 'Tailor 1-page Applications/Fusion version emphasizing vendor-manual debugging, presentations, and LRC circuit physics',
+        label: 'Tailor 1-page Applications / Health Physics / Quantitative Analyst version emphasizing calibration, presentations, and data analysis',
       ),
       ActionSubStep(
         id: 'p2-res-apps-2',
-        label: 'Draft a 2-page federal/national-lab resume including hours/week, month/year dates, GPA, and Physics semester hours',
+        label: 'Draft a 2-page state/federal resume including hours/week, month/year dates, GPA, and Physics semester hours',
       ),
       ActionSubStep(
         id: 'p2-res-apps-3',
-        label: 'Export both PDFs (LastName_Resume_Applications.pdf and LastName_Resume_Federal.pdf)',
+        label: 'Export both PDFs (LastName_Resume_HealthApps.pdf and LastName_Resume_GovLab.pdf)',
       ),
     ],
     templates: <ActionCopyTemplate>[
       ActionCopyTemplate(
-        title: 'Resume C Bullet Outline (Applications & Labs)',
-        body: '''SKILLS: Customer-Ready Technical Presentations, PyVISA Instrument Control, Vendor Manual Debugging, LRC Circuit & Nonlinear Dynamics, Experimental Diagnostics, Team Leadership
+        title: 'Resume C Bullet Outline (Health Physics & Applications)',
+        body: '''SKILLS: Calibration & Measurement Compliance, Technical Presentations, PyVISA Instrument Control, Vendor Manual Debugging, Statistical Error Analysis, Python Data Analysis, Team Leadership
 
 EXPERIENCE / RESEARCH BULLETS:
-- Resolved instrument-control protocol bugs across vendor programming manuals and documented reproducible bench procedures for future student researchers.
-- Designed automated Python acquisition scripts and nonlinear physical models to characterize temperature-dependent LRC circuit behavior under low-current constraints.
-- Served three years in Physics Club executive leadership, organizing events, recruiting members, and communicating complex physics topics to general audiences.''',
+- Resolved instrument-control protocol bugs across vendor manuals and documented reproducible calibration and measurement procedures for lab teams.
+- Designed automated Python analysis scripts and nonlinear physical models to quantify noisy lab measurements under strict instrument limits.
+- Served three years in Physics Club executive leadership, organizing events, mentoring peers, and explaining technical physics concepts clearly.''',
       ),
     ],
   ),
@@ -962,7 +1187,7 @@ EXPERIENCE / RESEARCH BULLETS:
     summary: 'Confirm three references and prepare a clean 1-page visual summary of your automated lab project for interviews.',
     details: <String>[
       'Line up your summer research advisor, an upper-division lab professor, and one club/work supervisor.',
-      'A crisp 1-page project PDF (bench block diagram + model-vs-data plot + 3 bullets) stands out in hardware interviews.',
+      'A crisp 1-page project PDF (bench block diagram + model-vs-data plot + 3 bullets) stands out in national-lab and instrumentation interviews.',
     ],
     subSteps: <ActionSubStep>[
       ActionSubStep(
@@ -981,11 +1206,11 @@ EXPERIENCE / RESEARCH BULLETS:
     templates: <ActionCopyTemplate>[
       ActionCopyTemplate(
         title: 'Reference Request Email',
-        body: '''Subject: Reference request for entry-level physics & engineering roles (June 2027 grad)
+        body: '''Subject: Reference request for entry-level physics roles (June 2027 grad)
 
 Dear Professor [Name],
 
-I am graduating this June and actively applying to West Coast entry-level hardware test, optics/photonics, semiconductor metrology, and national-lab roles. Would you be willing to serve as a reference for my applications? I have attached my current resume and a short list of target companies so you have full context if anyone reaches out.
+I am graduating this June and applying to salaried West Coast roles for physics majors across national labs, optics/photonics, scientific instrumentation, and health physics. Would you be willing to serve as a reference for my applications? I have attached my current resume and a short list of target employers so you have context if anyone contacts you.
 
 Thank you for your mentorship,
 [Your Name]''',
@@ -997,9 +1222,9 @@ Thank you for your mentorship,
     phase: ActionPhase.sprint3Outreach,
     title: 'Run Five 15-Minute Physics Alumni Chats',
     timeframe: 'Feb 1 – Feb 15',
-    summary: 'Reach out to Physics alumni working in CA, OR, and WA hardware, optics, semiconductor, and national-lab roles.',
+    summary: 'Reach out to Physics alumni working in CA, OR, and WA national labs, optics, health physics, and instrumentation roles.',
     details: <String>[
-      'Alumni chats break ties across your 5 top tracks faster than reading 50 job descriptions and often unlock direct referrals.',
+      'Alumni chats reveal which salaried roles actually hire BS Physics grads without an engineering degree and often unlock direct referrals.',
       'Ask for 15 minutes only, keep it low-pressure, and focus on what an ordinary Tuesday actually feels like.',
     ],
     subSteps: <ActionSubStep>[
@@ -1023,7 +1248,7 @@ Thank you for your mentorship,
     templates: <ActionCopyTemplate>[
       ActionCopyTemplate(
         title: 'LinkedIn Alumni Outreach Message',
-        body: '''Hi [Name], I'm a senior Physics major at [University] graduating in June 2027 (with summer research in Python/PyVISA automated lab measurements and Physics Club leadership). I saw your path from [University] to [Role] at [Company]. Would you have 15 minutes in the next couple of weeks for a quick call about what day-to-day work is really like and what entry-level titles to watch for with a BS? No rush at all, and thanks either way!''',
+        body: '''Hi [Name], I'm a senior Physics major at [University] graduating in June 2027 (with summer research in Python/PyVISA automated lab measurements and Physics Club leadership). I saw your path from [University] to [Role] at [Company]. Would you have 15 minutes in the next couple of weeks for a quick call about what day-to-day work is really like and what salaried entry-level titles to watch for with a BS in Physics? No rush at all, and thanks either way!''',
       ),
       ActionCopyTemplate(
         title: 'Four 15-Minute Alumni Chat Questions',
@@ -1037,41 +1262,41 @@ Thank you for your mentorship,
   ActionPlanItem(
     id: 'p3-watchlist',
     phase: ActionPhase.sprint3Outreach,
-    title: 'Scan Target Employers to Watch for Wave 1/2 Drops',
+    title: 'Scan Physics-First Target Employers & UC Lab Boards',
     timeframe: 'Bi-weekly (Jan – Apr)',
-    summary: 'Check the 10 Watchlist portals in the Search tab as Q1 budgets unlock new BS-level requisitions.',
+    summary: 'Check the 12 Watchlist portals in Search plus UC/Stanford/UW Staff Research Associate and Radiation Safety boards.',
     details: <String>[
-      'Companies like Keysight, Tektronix, Apple, Applied Materials, Lam Research, ASML, Coherent, Helion, Varian, and Bay Area national labs post rolling requisitions throughout winter and spring.',
-      'When you spot a promising live posting, add it under Custom Posting Intake in the Search tab so you can rate and track it.',
+      'Salaried Staff Research Associate (SRA I/II), Health Physicist, and physics-first instrument roles (Oxford Instruments, Oregon Physics, Keysight, Tektronix, Coherent, LBNL/SLAC) post rolling requisitions from February through May.',
+      'Log promising live postings under Custom Posting Intake in the Search tab to track impressions and share updates.',
     ],
     subSteps: <ActionSubStep>[
       ActionSubStep(
         id: 'p3-watchlist-1',
-        label: 'Check Keysight (Santa Rosa), Tektronix (Beaverton), and Apple Validation portals',
+        label: 'Check LBNL, SLAC, AcademicJobsOnline, and UC Staff Research Associate boards',
       ),
       ActionSubStep(
         id: 'p3-watchlist-2',
-        label: 'Check Applied Materials, Lam Research, ASML, and Coherent for Spring 2027 NCG openings',
+        label: 'Check Oxford Instruments (Santa Barbara), Oregon Physics, Keysight (Santa Rosa), and Tektronix (Beaverton)',
       ),
       ActionSubStep(
         id: 'p3-watchlist-3',
-        label: 'Check Helion, Zap Energy, Siemens Healthineers/Varian, and LBNL/LLNL/SLAC/Sandia post-bacc boards',
+        label: 'Check CalCareers (CDPH Health Physicist vacancies), Coherent, Applied Materials, ASML, and Siemens Healthineers/Varian',
       ),
     ],
     links: <RolePortal>[
+      RolePortal(label: 'LBNL Careers', url: 'https://jobs.lbl.gov/'),
+      RolePortal(
+        label: 'Oxford Instruments',
+        url: 'https://www.oxinst.com/careers/',
+      ),
+      RolePortal(
+        label: 'Oregon Physics',
+        url: 'https://www.oregon-physics.com/',
+      ),
       RolePortal(
         label: 'Keysight Jobs',
         url: 'https://jobs.keysight.com/external',
       ),
-      RolePortal(
-        label: 'Tektronix Careers',
-        url: 'https://careers.ralliant.com/tektronix/',
-      ),
-      RolePortal(
-        label: 'Applied Materials',
-        url: 'https://careers.appliedmaterials.com/careers',
-      ),
-      RolePortal(label: 'LBNL Careers', url: 'https://jobs.lbl.gov/'),
     ],
   ),
 
@@ -1081,7 +1306,7 @@ Thank you for your mentorship,
     phase: ActionPhase.spring2027,
     title: 'Spring STEM Career Fair & Campus Recruiting',
     timeframe: 'Feb – Mar 2027',
-    summary: 'Target regional West Coast hardware, optics, semiconductor, and energy booths at your spring campus fair.',
+    summary: 'Target regional West Coast national labs, instrumentation, optics, health-physics, and energy booths at your spring campus fair.',
     details: <String>[
       'Review the employer roster two weeks early and print copies of Resumes A, B, and C.',
       'Prepare a 30-second pitch: BS Physics graduating June 2027, Python/PyVISA automated test bench, nonlinear physical modeling, and Physics Club leadership.',
@@ -1089,7 +1314,7 @@ Thank you for your mentorship,
     subSteps: <ActionSubStep>[
       ActionSubStep(
         id: 'p4-career-fair-1',
-        label: 'Flag top 8 West Coast engineering/lab employers on the fair roster',
+        label: 'Flag top 8 West Coast lab, optics, and science employers on the fair roster',
       ),
       ActionSubStep(
         id: 'p4-career-fair-2',
@@ -1106,10 +1331,10 @@ Thank you for your mentorship,
     phase: ActionPhase.spring2027,
     title: 'Weekly Just-in-Time Application Cadence',
     timeframe: 'Mar – Apr 2027',
-    summary: 'Submit 5 to 8 tailored applications per week as mid-sized West Coast teams open June-start roles.',
+    summary: 'Submit 5 to 8 tailored applications per week as salaried June-start lab, optics, health physics, and analyst roles open.',
     details: <String>[
-      'Most mid-sized optics, hardware test, fusion, and med-tech teams hire 1 to 3 months before your June start date.',
-      'Stick to your guardrails: favor West Coast commercial, science, climate, medical, and national-lab roles; skip pure SWE and defense-prime clearance roles unless a specific team excites you.',
+      'Most UC/national-lab SRA roles, scientific instrument makers, and state/hospital health-physics teams hire 1 to 3 months before June start dates.',
+      'Stick to your guardrails: favor salaried West Coast commercial, lab, science, climate, medical, and data-analyst roles; skip pure SWE and defense primes.',
     ],
     subSteps: <ActionSubStep>[
       ActionSubStep(
@@ -1130,12 +1355,12 @@ Thank you for your mentorship,
   ActionPlanItem(
     id: 'p4-interview-prep',
     phase: ActionPhase.spring2027,
-    title: 'Hardware & Lab Interview Walkthrough Prep',
+    title: 'Physics & Lab Interview Walkthrough Prep',
     timeframe: 'Apr – May 2027',
-    summary: 'Drill a 5-minute lab project walkthrough and core hardware/measurement fundamentals (no SWE LeetCode grind).',
+    summary: 'Drill a 5-minute lab project walkthrough and core measurement/physics fundamentals (no SWE LeetCode grind).',
     details: <String>[
-      'Hardware test, optics, and semiconductor interviews focus on how you debug real measurements, not algorithmic whiteboarding.',
-      'Be ready to sketch your nonlinear LRC bench on a whiteboard: circuit diagram, PyVISA automation loop, low-current limit workaround, and how you validated the model.',
+      'National-lab, optics, instrumentation, and health-physics interviews focus on how you design, debug, and interpret real measurements.',
+      'Be ready to sketch your nonlinear LRC bench on a whiteboard: circuit diagram, PyVISA automation loop, low-current limit workaround, and parameter estimation.',
     ],
     subSteps: <ActionSubStep>[
       ActionSubStep(
@@ -1144,7 +1369,7 @@ Thank you for your mentorship,
       ),
       ActionSubStep(
         id: 'p4-interview-prep-2',
-        label: 'Review fundamentals: oscilloscope probing, RC/RLC response, noise/uncertainty propagation, and basic optics/laser safety',
+        label: 'Review fundamentals: oscilloscope probing, RC/RLC response, uncertainty propagation, optics/laser safety, and basic radiation concepts',
       ),
       ActionSubStep(
         id: 'p4-interview-prep-3',
@@ -1157,15 +1382,15 @@ Thank you for your mentorship,
     phase: ActionPhase.spring2027,
     title: 'Compare Offers, Relocation & Mentorship',
     timeframe: 'May – Jun 2027',
-    summary: 'Evaluate total compensation against local rent, ask about first-90-day mentorship, and confirm post-graduation start date.',
+    summary: 'Evaluate annual base salary, retirement/benefits, relocation support, local West Coast rent, and first-90-day mentorship.',
     details: <String>[
-      'Compare base salary, sign-on/relocation bonus, equity/bonus, shift differentials, and housing costs (Bay Area/Seattle vs. Portland/Hillsboro/San Diego).',
+      'Compare base salary, pension/401k match, relocation stipend, and realistic local rent (Bay Area/Seattle vs. Portland/Sacramento/Santa Barbara/San Diego).',
       'Ask hiring managers what a successful first 90 days looks like and how BS physicists grow on the team.',
     ],
     subSteps: <ActionSubStep>[
       ActionSubStep(
         id: 'p4-offers-1',
-        label: 'Compare base pay, relocation stipend, benefits, and realistic local rent for each offer',
+        label: 'Compare annual salary, benefits, relocation stipend, and realistic local rent for each offer',
       ),
       ActionSubStep(
         id: 'p4-offers-2',

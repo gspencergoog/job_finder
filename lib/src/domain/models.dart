@@ -293,6 +293,30 @@ class StatementItem {
   }
 }
 
+/// Classification separating sample career archetypes from live salaried
+/// physics postings, summer research bridges, and hourly/engineering roles.
+enum ListingCategory {
+  sample('Sample Role · Watch'),
+  salariedPhysics('Open Now · Salaried Physics'),
+  summerBridge('Open Now · Summer Bridge'),
+  hourlyOrEngineering('Open Now · Hourly / Engineering');
+
+  const ListingCategory(this.badgeLabel);
+
+  /// Short pill label shown on role cards and Track Explorer rows.
+  final String badgeLabel;
+
+  /// Parses a serialized category name, defaulting to [sample] if unknown.
+  static ListingCategory fromWire(Object? raw, {bool isOpenFallback = false}) {
+    if (raw is String) {
+      for (final value in values) {
+        if (value.name == raw) return value;
+      }
+    }
+    return isOpenFallback ? salariedPhysics : sample;
+  }
+}
+
 /// A concrete entry-level role entry, either seeded or custom-added.
 class RoleEntry {
   const RoleEntry({
@@ -312,6 +336,7 @@ class RoleEntry {
     this.hiringWindow = '',
     this.keySkills = const <String>[],
     this.isOpenListing = false,
+    this.listingCategory = ListingCategory.sample,
     this.applyDeadline = '',
     this.isCustom = false,
   });
@@ -364,6 +389,10 @@ class RoleEntry {
   /// Whether this role is a verified currently open live requisition.
   final bool isOpenListing;
 
+  /// Category distinguishing salaried physics roles, summer bridges, and
+  /// hourly or engineering-heavy postings.
+  final ListingCategory listingCategory;
+
   /// Application deadline or rolling status shown on open listings.
   final String applyDeadline;
 
@@ -394,6 +423,7 @@ class RoleEntry {
     if (hiringWindow.isNotEmpty) 'hw': hiringWindow,
     if (keySkills.isNotEmpty) 'ks': keySkills,
     if (isOpenListing) 'ol': true,
+    if (listingCategory != ListingCategory.sample) 'lc': listingCategory.name,
     if (applyDeadline.isNotEmpty) 'ad': applyDeadline,
     if (isCustom) 'cu': true,
   };
@@ -424,6 +454,10 @@ class RoleEntry {
       hiringWindow: _readString(json['hw']),
       keySkills: List<String>.unmodifiable(skills),
       isOpenListing: json['ol'] == true,
+      listingCategory: ListingCategory.fromWire(
+        json['lc'],
+        isOpenFallback: json['ol'] == true,
+      ),
       applyDeadline: _readString(json['ad']),
       isCustom: json['cu'] != false,
     );
